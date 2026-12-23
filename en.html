@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kimo SrOur — Android apps</title>
+<meta name="description" content="Small Android apps that help people in their work and their day: Dalil Nay, Gam3iyat, and Gam3iyat for members.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Kimo SrOur — Android apps">
+<meta property="og:description" content="Small Android apps that help people in their work and their day.">
+<meta property="og:url" content="https://kimosrour.github.io/en.html">
+<meta property="og:site_name" content="Kimo SrOur">
+<meta property="og:image" content="https://kimosrour.github.io/og.jpg">
+<meta property="og:image:secure_url" content="https://kimosrour.github.io/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kimo SrOur — Android apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kimo SrOur — Android apps">
+<meta name="twitter:description" content="Small Android apps that help people in their work and their day.">
+<meta name="twitter:image" content="https://kimosrour.github.io/og.jpg">
+<meta name="theme-color" content="#0A2A66" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070E1A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="Cairo.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="Outfit.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){
+ var K='kimo-theme';
+ var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2z"/></svg>';
+ var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
+ function icon(t){return t==='dark'?SUN:MOON}
+ function apply(t){
+  document.documentElement.setAttribute('data-theme',t);
+  var b=document.getElementById('tgl');
+  if(b){b.innerHTML=icon(t);b.setAttribute('aria-label',t==='dark'?'الوضع النهاري':'الوضع الليلي');b.setAttribute('title',t==='dark'?'الوضع النهاري':'الوضع الليلي');}
+ }
+ var stored=null;try{stored=localStorage.getItem(K)}catch(e){}
+ var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+ apply(stored||((mq&&mq.matches)?'dark':'light'));
+ document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('#tgl'):null;if(!b)return;
+  var cur=document.documentElement.getAttribute('data-theme');
+  var next=cur==='dark'?'light':'dark';
+  apply(next);try{localStorage.setItem(K,next)}catch(_){}
+ });
+ if(mq&&mq.addEventListener)mq.addEventListener('change',function(ev){
+  var v=null;try{v=localStorage.getItem(K)}catch(_){}
+  if(!v)apply(ev.matches?'dark':'light');
+ });
+ document.addEventListener('DOMContentLoaded',function(){
+  var t=document.documentElement.getAttribute('data-theme')||'light';apply(t);
+ });
+})();
+</script>
+<style>
+@font-face{font-family:Cairo;src:url(Cairo.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Outfit;src:url(Outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(spacegrotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Verse;src:url(verse.woff2) format("woff2");font-weight:400;font-display:swap}
+html{color-scheme:light dark}
+:root{--bg:#F4F7FC;--ink:#0B1B3A;--muted:#5A6B8C;--glow1:#0A2A6638;--glow2:#FFB0204A;--glow3:#14428C3D;--glass:#FFFFFF8A;--glass-bd:#FFFFFFE6;--glass-hi:#FFFFFFF2;--glass-sh:0 10px 28px #0A2A661C;--head-fg:#FFFFFF;--sub:#DCE8FF;--head-edge:#00000000;--veil:linear-gradient(180deg,#0A2A6600 0%,#0A2A6605 30%,#0A2A6673 44%,#0A2A66E0 56%,#0A2A66F2 68%,#0A2A66FA 100%);--chip-bg:#FFFFFF24;--chip-bd:#FFFFFF40;--chip-fg:#F2F7FF;--h2:#26364F;--count:#8C9AB4;--card-bg:#FFFFFF;--card-bd:#E6EEF9;--card-sh:0 6px 18px #0A2A6614;--name:#0B1B3A;--open-bg:#0A2A66;--open-fg:#FFFFFF;--open-sh:0 4px 10px #0A2A6626;--soon-bg:#FBFDFF;--soon-bd:#CBD8EC;--soon-open-bg:#E9F0FA;--soon-open-fg:#6B7C9C;--soon-desc:#8496B2;--tag-bg:#FFF1D6;--tag-fg:#B45F00;--foot:#8C9AB4;--foot-gold:#A98436;--tgl-bg:#FFFFFF26;--tgl-bd:#FFFFFF45;--tgl-fg:#FFD98A;--icg-bg:#F0F4FA;--icg-fg:#6B7C9C;--appic-sh:0 4px 10px #0A2A6622}
+html[data-theme="dark"]{--bg:#070E1A;--ink:#E8EFFC;--muted:#9CAECB;--glow1:#1B3E7A70;--glow2:#FFB02033;--glow3:#14428C5C;--glass:#FFFFFF14;--glass-bd:#FFFFFF2A;--glass-hi:#FFFFFF38;--glass-sh:0 10px 28px #0000004D;--head-fg:#FFFFFF;--sub:#D3E1F8;--head-edge:#1D2C46;--veil:linear-gradient(180deg,#050D1F00 0%,#050D1F0A 30%,#050D1F80 44%,#050D1FE6 56%,#050D1FF5 68%,#050D1FFC 100%);--chip-bg:#FFFFFF1C;--chip-bd:#FFFFFF33;--chip-fg:#D7E4F8;--h2:#C6D4EC;--count:#7C8CA8;--card-bg:#101C31;--card-bd:#1D2C46;--card-sh:0 6px 18px #00000055;--name:#EAF1FF;--open-bg:#FFB020;--open-fg:#0A2A66;--open-sh:none;--soon-bg:#0C1729;--soon-bd:#22334F;--soon-open-bg:#182742;--soon-open-fg:#8FA2C0;--soon-desc:#7F92B0;--tag-bg:#3A2A10;--tag-fg:#FFC24D;--foot:#7C8CA8;--foot-gold:#C6A567;--tgl-bg:#FFFFFF14;--tgl-bd:#FFFFFF33;--tgl-fg:#FFB020;--icg-bg:#182742;--icg-fg:#8FA2C0;--appic-sh:none}
+html[data-theme="dark"] @media (prefers-color-scheme: dark){html:not([data-theme="light"]){--bg:#070E1A;--ink:#E8EFFC;--muted:#9CAECB;--glow1:#1B3E7A70;--glow2:#FFB02033;--glow3:#14428C5C;--glass:#FFFFFF14;--glass-bd:#FFFFFF2A;--glass-hi:#FFFFFF38;--glass-sh:0 10px 28px #0000004D;--head-fg:#FFFFFF;--sub:#D3E1F8;--head-edge:#1D2C46;--veil:linear-gradient(180deg,#050D1F00 0%,#050D1F0A 30%,#050D1F80 44%,#050D1FE6 56%,#050D1FF5 68%,#050D1FFC 100%);--chip-bg:#FFFFFF1C;--chip-bd:#FFFFFF33;--chip-fg:#D7E4F8;--h2:#C6D4EC;--count:#7C8CA8;--card-bg:#101C31;--card-bd:#1D2C46;--card-sh:0 6px 18px #00000055;--name:#EAF1FF;--open-bg:#FFB020;--open-fg:#0A2A66;--open-sh:none;--soon-bg:#0C1729;--soon-bd:#22334F;--soon-open-bg:#182742;--soon-open-fg:#8FA2C0;--soon-desc:#7F92B0;--tag-bg:#3A2A10;--tag-fg:#FFC24D;--foot:#7C8CA8;--foot-gold:#C6A567;--tgl-bg:#FFFFFF14;--tgl-bd:#FFFFFF33;--tgl-fg:#FFB020;--icg-bg:#182742;--icg-fg:#8FA2C0;--appic-sh:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font-family:Cairo,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased;background-color:var(--bg);background-image:radial-gradient(30rem 22rem at 16% -6%,var(--glow1) 0%,transparent 62%),radial-gradient(24rem 18rem at 100% 8%,var(--glow2) 0%,transparent 60%),radial-gradient(26rem 20rem at 4% 52%,var(--glow1) 0%,transparent 64%),radial-gradient(24rem 18rem at 98% 66%,var(--glow2) 0%,transparent 62%),radial-gradient(30rem 24rem at 46% 104%,var(--glow3) 0%,transparent 64%);background-repeat:no-repeat}
+.wrap{max-width:430px;margin:0 auto;padding-bottom:30px}
+header{position:relative;overflow:hidden;background:#0A2A66;color:var(--head-fg);padding:196px 20px 26px;border-radius:0 0 28px 28px;border-bottom:1px solid var(--head-edge)}
+.bg{position:absolute;inset:0;background-image:url(hero.jpg);background-size:468px auto;background-position:0px 0px;background-repeat:no-repeat;z-index:0}
+.veil{position:absolute;inset:0;background:var(--veil);z-index:0}
+h1{font-family:Outfit,Cairo,system-ui,sans-serif;font-weight:700;font-size:27px;margin:0 0 7px;letter-spacing:-.1px;line-height:1.3;position:relative;z-index:1;color:var(--head-fg);text-shadow:0 1px 12px #00000066}
+.emo{font-size:14px;line-height:1;vertical-align:-1px;margin-inline-start:2px}
+.sub{font-size:13.5px;color:var(--sub);line-height:1.75;margin:0;position:relative;z-index:1;max-width:330px;text-shadow:0 1px 10px #00000059}
+.ayah{font-family:Verse,Cairo,serif;font-size:16.5px;line-height:2.05;text-align:center;color:#F2D69B;margin:7px 0 0;position:relative;z-index:1;text-shadow:0 1px 12px #00000066}
+.chips{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;background:#FFC24D1F;border:1px solid #FFC24D80;color:#FFC24D;padding:5px 12px;border-radius:999px;line-height:1.5;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);box-shadow:0 0 14px #FFC24D33,inset 0 1px 0 #FFFFFF2E}
+.chip .bot{width:18px;height:18px;display:block;flex:0 0 auto}
+.tgl{position:relative;width:40px;height:32px;border-radius:999px;border:1px solid var(--tgl-bd);background:var(--tgl-bg);color:var(--tgl-fg);display:grid;place-items:center;padding:0;cursor:pointer;z-index:4;-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 #FFFFFF3D}
+.tgl svg{width:16px;height:16px;display:block}
+.shr{position:relative;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--tgl-bd);background:var(--tgl-bg);color:var(--tgl-fg);display:inline-flex;align-items:center;gap:6px;font-family:Cairo,system-ui,sans-serif;font-weight:700;font-size:11.5px;line-height:1;cursor:pointer;z-index:4;-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 #FFFFFF3D}
+.shr svg{width:14px;height:14px;display:block}
+.shr:active{transform:scale(.97)}
+.row{position:absolute;bottom:18px;left:18px;display:flex;align-items:center;gap:8px;z-index:4}
+.lang{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--tgl-bd);background:var(--tgl-bg);color:var(--tgl-fg);font-family:"Space Grotesk",Cairo,sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.6px;text-decoration:none;-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 #FFFFFF3D}
+.qr{display:flex;gap:14px;align-items:center;margin:16px 14px 0;padding:14px;border-radius:22px;background:var(--glass);border:1px solid var(--glass-bd);box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi)}
+.qr img{width:92px;height:92px;border-radius:12px;display:block;flex:0 0 auto;background:#fff}
+.qr .qt{flex:1 1 auto;min-width:0}
+.qr .qn{font-weight:800;font-size:14px;color:var(--name)}
+.qr .qd{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+.qr a{color:var(--foot-gold);font-weight:700;text-decoration:none;border-bottom:1px solid var(--foot-gold)}
+.hits{display:block;margin-top:7px;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:0;color:var(--foot-gold);opacity:.85}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:24px 20px 12px}
+h2{font-size:15.5px;margin:0;color:var(--h2)}
+.count{font-size:11.5px;color:var(--count);font-weight:600}
+.grid{display:grid;gap:12px;padding:0 14px}
+.card{position:relative;text-decoration:none;color:inherit;background:var(--glass);border-radius:22px;padding:13px;display:flex;gap:12px;align-items:center;box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi);border:1px solid var(--glass-bd);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.appic{width:52px;height:52px;border-radius:16px;flex:0 0 auto;object-fit:cover;display:block;box-shadow:var(--appic-sh)}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto}
+.ic.grey{background:var(--icg-bg);color:var(--icg-fg)}
+.t{flex:1 1 auto;min-width:0}
+.name{font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:6px;color:var(--name)}
+.desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.open{background:var(--open-bg);color:var(--open-fg);font-weight:800;font-size:12.5px;padding:9px 15px;border-radius:12px;text-decoration:none;flex:0 0 auto;box-shadow:var(--open-sh)}
+.soon{border:1.5px dashed var(--soon-bd);background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.soon .open{background:var(--soon-open-bg);color:var(--soon-open-fg);box-shadow:none}
+.soon .desc{color:var(--soon-desc)}
+.tag{font-size:10px;font-weight:800;background:var(--tag-bg);color:var(--tag-fg);border-radius:999px;padding:2px 8px}
+.grid.cw{margin-top:16px}
+.fb{display:inline-flex;align-items:center;gap:7px;background:#0A2A66;color:#FFFFFF;font-weight:800;font-size:12.5px;padding:9px 14px;border-radius:12px;text-decoration:none;flex:0 0 auto;box-shadow:inset 0 0 0 1px #FFC24D,0 4px 12px #00000026;transition:box-shadow .18s ease}
+.fb:hover{box-shadow:inset 0 0 0 1px #FFC24D,0 6px 16px #FFC02426,0 0 0 3px #FFC24D1F}
+.fb svg{width:15px;height:15px;display:block;fill:currentColor}
+footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;font-weight:300;font-size:11.5px;letter-spacing:2.4px;color:var(--foot-gold);margin-top:24px;line-height:1.8}
+</style>
+<style>
+body{font-family:Outfit,Cairo,system-ui,sans-serif}
+.sub{font-family:Outfit,Cairo,sans-serif;font-size:13.5px;letter-spacing:.1px}
+h2,.count,.name,.desc,.vn{font-family:Outfit,Cairo,sans-serif}
+.chip{font-family:Outfit,Cairo,sans-serif;letter-spacing:.2px}
+.shr,.lang{letter-spacing:.4px}
+.qn,.qd{font-family:Outfit,Cairo,sans-serif}
+.chips{justify-content:flex-end}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="bg"></div>
+    <div class="veil"></div>
+    <div class="row">
+      <button class="tgl" id="tgl" type="button"></button>
+    <button class="shr" id="shr" type="button" aria-label="Share this site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg><span>Share</span></button>
+      <a class="lang" href="./" hreflang="ar" aria-label="النسخة العربية">عربي</a>
+    </div>
+    <h1>Kimo SrOur</h1>
+    <p class="sub">I make small Android apps that help people in their work and their day.</p>
+    <p class="ayah">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</p>
+    <div class="chips">
+      <span class="chip"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="#3DDC84"><g stroke="#3DDC84" stroke-width="1.1" stroke-linecap="round"><path d="M8.7 4.7 7.4 2.4"/><path d="M15.3 4.7 16.6 2.4"/></g><path fill-rule="evenodd" d="M12 4.3a5.95 5.95 0 0 1 5.95 5.95v.25H6.05v-.25A5.95 5.95 0 0 1 12 4.3Zm-2.15 3.1a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9Zm4.3 0a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9Z"/><rect x="6.5" y="11.15" width="11" height="7.6" rx="1.15"/><rect x="4.15" y="11.45" width="1.7" height="5.6" rx=".85"/><rect x="18.15" y="11.45" width="1.7" height="5.6" rx=".85"/><rect x="8.25" y="19.25" width="2.1" height="2.6" rx="1.05"/><rect x="13.65" y="19.25" width="2.1" height="2.6" rx="1.05"/></g></svg>Android apps</span>
+    </div>
+  </header>
+
+  <div class="sec">
+    <h2>My apps</h2>
+    <span class="count">3 apps + more coming</span>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="app-dalil-nay.html">
+      <img class="appic" src="icon-dalil-nay.png" alt="دليل ناي" width="52" height="52">
+      <div class="t">
+        <div class="name">Dalil Nay</div>
+        <div class="desc">The craftsmen and shops directory for Nay — fast search, direct call.</div>
+      </div>
+      <span class="open">Details</span>
+    </a>
+
+    <a class="card" href="app-gam3iyat.html">
+      <img class="appic" src="icon-gam3iyat.png" alt="جمعيات" width="52" height="52">
+      <div class="t">
+        <div class="name">Gam3iyat</div>
+        <div class="desc">Run a savings circle: turns, expenses and payments — for the organiser.</div>
+      </div>
+      <span class="open">Details</span>
+    </a>
+
+    <a class="card" href="app-gam3iyat-member.html">
+      <img class="appic" src="icon-gam3iyat-member.png" alt="جمعيات للأعضاء" width="52" height="52">
+      <div class="t">
+        <div class="name">Gam3iyat for members</div>
+        <div class="desc">Members see their turn in the circle and record their payment from their phone.</div>
+      </div>
+      <span class="open">Details</span>
+    </a>
+
+    <div class="card soon">
+      <div class="ic grey"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="t">
+        <div class="name">New app <span class="tag">Soon</span></div>
+        <div class="desc">The next app goes here, in the same layout.</div>
+      </div>
+      <span class="open">Soon</span>
+    </div>
+  </div>
+
+  <div class="grid cw">
+    <div class="card">
+      <div class="t">
+        <div class="name">Contact me <span class="emo">📩</span></div>
+        <div class="desc">A question, or an idea for an app? Message me on Facebook.</div>
+      </div>
+      <a class="fb" href="https://facebook.com/KimoSrOurr" target="_blank" rel="noopener noreferrer" aria-label="Kimo SrOur on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>Kimo SrOur</a>
+    </div>
+  </div>
+
+  <div class="qr">
+    <img src="qr.png" alt="QR code that opens the site" width="92" height="92" loading="lazy">
+    <div class="qt">
+      <div class="qn">Scan to open the site</div>
+      <div class="qd">Point your phone camera at it, or download the image for a post or a flyer — <a href="qr-card.png" download>download the image</a></div>
+    </div>
+  </div>
+  <footer><span id="sig">Kimo SrOur</span><span class="hits" id="hits" hidden></span></footer>
+</div>
+<script>
+(function(){
+ var SITE='https://kimosrour.github.io/';
+ var COUNTER='https://abacus.jasoncameron.dev', NS='kimosrour-site', KEY='visits';
+ var HITKEY='kimo-visit-stamp';
+ // share
+ document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('#shr'):null; if(!b) return;
+  var data={title:'Kimo SrOur — تطبيقاتي',text:'تطبيقات أندرويد صغيرة تنفع الناس في شغلهم ويومهم.',url:SITE};
+  if(navigator.share){ navigator.share(data).catch(function(){}); return; }
+  var done=function(){
+   var s=b.querySelector('span'); if(!s) return; var old=s.textContent; s.textContent='اتنسخ اللينك';
+   setTimeout(function(){s.textContent=old},2000);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(SITE).then(done).catch(fallback); }
+  else fallback();
+  function fallback(){
+   var t=document.createElement('textarea'); t.value=SITE; t.style.position='fixed'; t.style.opacity='0';
+   document.body.appendChild(t); t.select(); try{document.execCommand('copy'); done();}catch(_){}
+   document.body.removeChild(t);
+  }
+ });
+ // one hit per browser per 6 hours
+ try{
+  var last=parseInt(localStorage.getItem(HITKEY)||'0',10);
+  if(!last || Date.now()-last > 6*3600*1000){
+   fetch(COUNTER+'/hit/'+NS+'/'+KEY,{cache:'no-store'}).catch(function(){});
+   localStorage.setItem(HITKEY,String(Date.now()));
+  }
+ }catch(_){}
+ // hidden gesture: 5 quick taps on the footer signature
+ var taps=0,t0=0,hits=document.getElementById('hits'),sig=document.getElementById('sig');
+ function load(){
+  if(!hits) return;
+  fetch(COUNTER+'/get/'+NS+'/'+KEY,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+   if(j&&typeof j.value==='number'){ hits.textContent=j.value.toLocaleString('en-US')+' visits'; hits.hidden=false; }
+  }).catch(function(){});
+ }
+ if(sig&&hits){
+  sig.addEventListener('click',function(){
+   var now=Date.now(); taps=(now-t0<900)?taps+1:1; t0=now;
+   if(taps>=5){ taps=0; if(hits.hidden){ load(); } else { hits.hidden=true; } }
+  });
+ }
+})();
+</script>
+</body>
+</html>
