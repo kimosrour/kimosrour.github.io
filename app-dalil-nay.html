@@ -45,6 +45,10 @@ li b{color:var(--ink);font-weight:700}
 .shot img{display:block;width:100%}
 .cta{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 20px 0;background:var(--gold);color:var(--gold-ink);font-weight:800;font-size:15px;text-decoration:none;padding:15px;border-radius:16px;box-shadow:0 8px 20px #FFC24D33}
 .cta svg{width:17px;height:17px}
+.cta2{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 20px 0;background:transparent;color:var(--ink);font-weight:800;font-size:14px;text-decoration:none;padding:13px;border-radius:16px;border:1.5px solid var(--gold)}
+.cta2 svg{width:16px;height:16px;stroke:var(--gold);fill:none}
+.meta2{margin:10px 20px 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
+.meta2 b{color:var(--foot-gold);font-weight:700}
 .meta{margin:12px 20px 0;font-size:11.5px;color:var(--muted);text-align:center}
 footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;font-weight:300;font-size:11.5px;letter-spacing:2.4px;color:var(--foot-gold);margin-top:26px}
 .tgl{position:absolute;top:20px;left:20px;width:38px;height:30px;border-radius:999px;border:1px solid #FFFFFF33;background:#FFFFFF14;color:#FFB020;display:grid;place-items:center;padding:0;cursor:pointer;z-index:3}
@@ -104,6 +108,11 @@ footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;
   <div class="shot"><img src="shots/dalil-crop.png" alt="شكل دليل ناي" loading="lazy"></div>
 
   <a class="cta" href="https://kimosrour.github.io/dalil-nay/" target="_blank" rel="noopener noreferrer">افتح دليل ناي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+  <a class="cta2" id="apk" href="https://kimosrour.github.io/dalil-nay/dalil-nay-70.apk" download="dalil-nay.apk">حمّل التطبيق <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 11l4 4 4-4M5 19h14"/></svg></a>
+  <p class="meta2">ملف APK للإندرويد — أول مرة أندرويد هيسألك تسمح بالتثبيت من المتصفح، اختار «سماح». <b id="apkv">الإصدار 70</b></p>
+  <script>window.__VER=function(v){try{var a=document.getElementById("apk");if(v&&v.url)a.href=v.url;var s=document.getElementById("apkv");if(v&&v.vc&&s)s.textContent="الإصدار "+v.vc;}catch(e){}};</script>
+  <script src="dalil-nay/version.js"></script>
+
   <p class="meta">يفتح على طول من غير تحميل — ويشتغل على أي موبايل.</p>
 
   <footer>Kimo SrOur</footer>
