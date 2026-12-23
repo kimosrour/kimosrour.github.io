@@ -54,19 +54,19 @@ footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;
 .tgl{position:absolute;top:20px;left:20px;width:38px;height:30px;border-radius:999px;border:1px solid #FFFFFF33;background:#FFFFFF14;color:#FFB020;display:grid;place-items:center;padding:0;cursor:pointer;z-index:3}
 .tgl svg{width:15px;height:15px;display:block}
 /* interaction feedback */
-.back,.tgl,.cta,.cta2{transition:transform .12s ease-out,box-shadow .18s ease-out,background-color .18s ease-out}
+.back,.tgl,.cta,.cta2{-webkit-tap-highlight-color:transparent;transition:transform .16s ease-out,box-shadow .16s ease-out}
 @media (hover:hover){
  .back:hover{transform:translateY(-1px)}
  .cta:hover,.cta2:hover{transform:translateY(-1px);box-shadow:0 0 0 3px #FFC24D26,0 10px 24px #FFC02420}
  .tgl:hover{transform:translateY(-1px)}
 }
 .cta:active,.cta2:active,.tgl:active,.back:active,
-.cta.press,.cta2.press,.tgl.press,.back.press{transform:scale(.97);box-shadow:0 0 0 4px #FFC24D3D,0 4px 14px #FFC02433}
+.cta.press,.cta2.press,.tgl.press,.back.press{transform:scale(.94);box-shadow:0 0 0 5px #FFC24D55,0 6px 18px #FFC02440;transition-duration:.06s}
 @media (prefers-reduced-motion:reduce){
  .back,.tgl,.cta,.cta2{transition:box-shadow .18s ease,background-color .18s ease}
  .cta:hover,.cta2:hover,.tgl:hover,.back:hover{transform:none}
  .cta:active,.cta2:active,.tgl:active,.back:active,
- .cta.press,.cta2.press,.tgl.press,.back.press{transform:none;box-shadow:0 0 0 4px #FFC24D55}
+ .cta.press,.cta2.press,.tgl.press,.back.press{transform:none;box-shadow:0 0 0 5px #FFC24D66}
 }
 
 
@@ -121,7 +121,7 @@ footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;
     <ul><li><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>ابحث بأي حاجة</b> — بالاسم، التخصص، أو الرقم.</span></li><li><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>اتصل على طول</b> — اتصال، واتساب، وفيسبوك من نفس الكارت.</span></li><li><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>أرقام محدّثة</b> — التحديث بيوصل لكل الناس مرة واحدة.</span></li><li><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>يشتغل من الموبايل</b> — تقدر تضيفه لشاشة موبايلك ويفتح زي التطبيق.</span></li></ul>
   </section>
 
-  <div class="shot"><img src="shots/dalil-crop.png" alt="شكل دليل ناي" loading="lazy"></div>
+  <div class="shot"><img src="shot-dalil-nay.png" alt="شكل دليل ناي" loading="lazy"></div>
 
   <a class="cta" href="https://kimosrour.github.io/dalil-nay/" target="_blank" rel="noopener noreferrer">افتح دليل ناي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
   <a class="cta2" id="apk" href="https://kimosrour.github.io/dalil-nay/dalil-nay-70.apk" download="dalil-nay.apk">حمّل التطبيق <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 11l4 4 4-4M5 19h14"/></svg></a>
@@ -133,5 +133,15 @@ footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;
 
   <footer>Kimo SrOur</footer>
 </div>
+<script>(function(){var MIN=150;
+function press(el){if(el.__p)return;el.__p=1;el.classList.add('press');var t=Date.now();
+ function up(){if(!el.__p)return;el.__p=0;var w=Math.max(0,MIN-(Date.now()-t));
+  setTimeout(function(){el.classList.remove('press');},w);
+  el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.removeEventListener('pointerleave',up);}
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',up);}
+function on(e){var el=e.target&&e.target.closest?e.target.closest('a,button,.card'):null;if(el)press(el);}
+document.addEventListener('pointerdown',on,{passive:true});
+if(!window.PointerEvent)document.addEventListener('touchstart',on,{passive:true});
+})();</script>
 </body>
 </html>
