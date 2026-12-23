@@ -53,6 +53,22 @@ li b{color:var(--ink);font-weight:700}
 footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;font-weight:300;font-size:11.5px;letter-spacing:2.4px;color:var(--foot-gold);margin-top:26px}
 .tgl{position:absolute;top:20px;left:20px;width:38px;height:30px;border-radius:999px;border:1px solid #FFFFFF33;background:#FFFFFF14;color:#FFB020;display:grid;place-items:center;padding:0;cursor:pointer;z-index:3}
 .tgl svg{width:15px;height:15px;display:block}
+/* interaction feedback */
+.back,.tgl,.cta,.cta2{transition:transform .12s ease-out,box-shadow .18s ease-out,background-color .18s ease-out}
+@media (hover:hover){
+ .back:hover{transform:translateY(-1px)}
+ .cta:hover,.cta2:hover{transform:translateY(-1px);box-shadow:0 0 0 3px #FFC24D26,0 10px 24px #FFC02420}
+ .tgl:hover{transform:translateY(-1px)}
+}
+.cta:active,.cta2:active,.tgl:active,.back:active,
+.cta.press,.cta2.press,.tgl.press,.back.press{transform:scale(.97);box-shadow:0 0 0 4px #FFC24D3D,0 4px 14px #FFC02433}
+@media (prefers-reduced-motion:reduce){
+ .back,.tgl,.cta,.cta2{transition:box-shadow .18s ease,background-color .18s ease}
+ .cta:hover,.cta2:hover,.tgl:hover,.back:hover{transform:none}
+ .cta:active,.cta2:active,.tgl:active,.back:active,
+ .cta.press,.cta2.press,.tgl.press,.back.press{transform:none;box-shadow:0 0 0 4px #FFC24D55}
+}
+
 
 </style>
 <script>(function(){

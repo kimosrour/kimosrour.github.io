@@ -81,7 +81,7 @@ h1{font-family:Outfit,Cairo,system-ui,sans-serif;font-weight:700;font-size:27px;
 .tgl svg{width:16px;height:16px;display:block}
 .shr{position:relative;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--tgl-bd);background:var(--tgl-bg);color:var(--tgl-fg);display:inline-flex;align-items:center;gap:6px;font-family:Cairo,system-ui,sans-serif;font-weight:700;font-size:11.5px;line-height:1;cursor:pointer;z-index:4;-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 #FFFFFF3D}
 .shr svg{width:14px;height:14px;display:block}
-.shr:active{transform:scale(.97)}
+
 .row{position:absolute;bottom:18px;left:18px;display:flex;align-items:center;gap:8px;z-index:4}
 .lang{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--tgl-bd);background:var(--tgl-bg);color:var(--tgl-fg);font-family:"Space Grotesk",Cairo,sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.6px;text-decoration:none;-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 #FFFFFF3D}
 .hits{display:block;margin-top:7px;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:0;color:var(--foot-gold);opacity:.85}
@@ -105,6 +105,23 @@ h2{font-size:15.5px;margin:0;color:var(--h2)}
 .fb{display:inline-flex;align-items:center;gap:7px;background:#0A2A66;color:#FFFFFF;font-weight:800;font-size:12.5px;padding:9px 14px;border-radius:12px;text-decoration:none;flex:0 0 auto;box-shadow:inset 0 0 0 1px #FFC24D,0 4px 12px #00000026;transition:box-shadow .18s ease}
 .fb:hover{box-shadow:inset 0 0 0 1px #FFC24D,0 6px 16px #FFC02426,0 0 0 3px #FFC24D1F}
 .fb svg{width:15px;height:15px;display:block;fill:currentColor}
+/* interaction feedback */
+.tgl,.shr,.lang,.chip,.card,.fb{transition:transform .12s ease-out,box-shadow .18s ease-out}
+@media (hover:hover){
+ .tgl:hover,.shr:hover,.lang:hover,.chip:hover{transform:translateY(-1px);box-shadow:0 0 0 3px #FFC24D26,0 6px 16px #FFC02420}
+ .card:hover{transform:translateY(-2px);box-shadow:var(--glass-sh),0 10px 24px #0A2A6620}
+ .fb:hover{transform:translateY(-1px)}
+}
+.tgl:active,.shr:active,.lang:active,.chip:active,.card:active,.fb:active,
+.tgl.press,.shr.press,.lang.press,.chip.press,.card.press,.fb.press{transform:scale(.97);box-shadow:0 0 0 4px #FFC24D3D,0 4px 14px #FFC02433}
+.card:active,.card.press{transform:scale(.985);box-shadow:var(--glass-sh),0 0 0 4px #FFC24D40}
+@media (prefers-reduced-motion:reduce){
+ .tgl,.shr,.lang,.chip,.card,.fb{transition:box-shadow .18s ease}
+ .tgl:hover,.shr:hover,.lang:hover,.chip:hover,.card:hover,.fb:hover{transform:none}
+ .tgl:active,.shr:active,.lang:active,.chip:active,.card:active,.fb:active,
+ .tgl.press,.shr.press,.lang.press,.chip.press,.card.press,.fb.press{transform:none;box-shadow:0 0 0 4px #FFC24D55}
+}
+
 footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;font-weight:300;font-size:11.5px;letter-spacing:2.4px;color:var(--foot-gold);margin-top:24px;line-height:1.8}
 </style>
 </head>
