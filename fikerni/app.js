@@ -507,7 +507,16 @@ function openArch(){
     : '<div class="empty"><div class="big"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM3 4.6h18V8H3zM9.5 12h5"/></svg></div><b>'+T.archEmpty+'</b></div>';
   show('arch');
 }
-function openBackup(){ $('#bstat').textContent=''; show('backup'); }
+function openBackup(){
+  $('#bstat').textContent='';
+  var bv=$('#bver');
+  if(bv){
+    var v='';
+    if(window.Fikerni && Fikerni.appVer){ try{ v=String(Fikerni.appVer()); }catch(e){ v=''; } }
+    bv.textContent = (lang==='ar' ? 'نسخة التطبيق: ' : 'App version: ') + (v || (window.Fikerni ? '—' : 'web'));
+  }
+  show('backup');
+}
 
 /* ---------- backup ---------- */
 function doExport(){
