@@ -55,18 +55,24 @@ footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;
 .tgl svg{width:15px;height:15px;display:block}
 /* interaction feedback */
 .back,.tgl,.cta,.cta2{-webkit-tap-highlight-color:transparent;transition:transform .16s ease-out,box-shadow .16s ease-out}
+/* CTA press: shrink, brighten, glow, spring back */
+.cta,.cta2{transition:transform .42s cubic-bezier(.2,1.6,.4,1),box-shadow .42s cubic-bezier(.2,1.6,.4,1),filter .22s ease,background-color .22s ease}
+.cta:active,.cta2:active,.cta.press,.cta2.press{transform:scale(.955);filter:brightness(1.09) saturate(1.06);
+  box-shadow:0 0 0 4px #FFC24D3D,0 0 26px #FFC24D99,0 6px 18px #FFC02440;
+  transition:transform .09s ease-out,box-shadow .09s ease-out,filter .09s ease-out,background-color .09s ease-out}
+.cta2:active,.cta2.press{background:#FFC24D1F}
 @media (hover:hover){
  .back:hover{transform:translateY(-1px)}
  .cta:hover,.cta2:hover{transform:translateY(-1px);box-shadow:0 0 0 3px #FFC24D26,0 10px 24px #FFC02420}
  .tgl:hover{transform:translateY(-1px)}
 }
-.cta:active,.cta2:active,.tgl:active,.back:active,
-.cta.press,.cta2.press,.tgl.press,.back.press{transform:scale(.94);box-shadow:0 0 0 5px #FFC24D55,0 6px 18px #FFC02440;transition-duration:.06s}
+.tgl:active,.back:active,
+.tgl.press,.back.press{transform:scale(.94);box-shadow:0 0 0 5px #FFC24D55,0 6px 18px #FFC02440;transition-duration:.06s}
 @media (prefers-reduced-motion:reduce){
  .back,.tgl,.cta,.cta2{transition:box-shadow .18s ease,background-color .18s ease}
  .cta:hover,.cta2:hover,.tgl:hover,.back:hover{transform:none}
  .cta:active,.cta2:active,.tgl:active,.back:active,
- .cta.press,.cta2.press,.tgl.press,.back.press{transform:none;box-shadow:0 0 0 5px #FFC24D66}
+ .cta.press,.cta2.press,.tgl.press,.back.press{transform:none;box-shadow:0 0 0 5px #FFC24D66;filter:none}
 }
 
 
