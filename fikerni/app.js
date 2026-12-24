@@ -425,6 +425,7 @@ function render(){
   else if(live.length===1) c.textContent=T.nOne;
   else c.textContent=T.nActive(live.length);
   $('#lang').textContent = lang==='ar' ? 'EN' : 'ع';
+  paintHeaderCounts();
   renderFilter();
   var box=$('#list');
   var shown = filterCat==='all' ? act : act.filter(function(r){ return (r.cat||'other')===filterCat; });
@@ -471,14 +472,8 @@ function render(){
   pressDemo(box);
 }
 /* ---------- links row + simple lists ---------- */
-function linksHtml(){
-  var a=archItems().length, t=trashItems().length;
-  return '<div class="links">'
-    + '<button class="lk" type="button" data-go="arch">'+T.linksArch+(a?'<b>'+a+'</b>':'')+'</button>'
-    + '<button class="lk" type="button" data-go="trash">'+T.linksTrash+(t?'<b>'+t+'</b>':'')+'</button>'
-    + '<button class="lk" type="button" data-go="backup">'+T.linksBackup+'</button>'
-    + '</div>';
-}
+function linksHtml(){ return ''; }
+function paintHeaderCounts(){ /* counts live in the archive/trash screens */ }
 function simpleRow(r, kind){
   var at=nextAt(r);
   if(!at || at<0) at=r.at;
@@ -768,6 +763,9 @@ $('#daychips').addEventListener('click', function(e){
   if(i>=0) selDays.splice(i,1); else selDays.push(d);
   renderDays();
 });
+$('#hArch').addEventListener('click', openArch);
+$('#hTrash').addEventListener('click', openTrash);
+if($('#hBak'))$('#hBak').addEventListener('click', openBackup);
 $('#backA').addEventListener('click', function(){ show('list'); render(); });
 $('#backT').addEventListener('click', function(){ show('list'); render(); });
 $('#backB').addEventListener('click', function(){ show('list'); render(); });
@@ -986,7 +984,7 @@ else if(shot==='det'){ openDet(items[0].id); }
 else show('list');
 if(Q.get('empty')==='1'){ items=[]; render(); }
 if(Q.get('shot')==='cat'){ openAdd(null); setTimeout(function(){ openCatSheet(Q.get('edit')||null); },80); }
-if(Q.get('trashdemo')==='1'){ items.forEach(function(r,i){ if(i===0){ r.del=nowMs()-3600000; r.on=false; } if(i===1){ r.arch=nowMs(); } }); store(); }
+if(Q.get('trashdemo')==='1'){ items.forEach(function(r,i){ if(i===0){ r.del=nowMs()-3600000; r.on=false; } if(i===1){ r.arch=nowMs(); } }); store(); render(); }
 if(Q.get('q')){ searchQ=Q.get('q'); $('#srow').hidden=false; $('#sinput').value=searchQ; render(); }
 if(shot==='trash') openTrash();
 if(shot==='arch') openArch();
