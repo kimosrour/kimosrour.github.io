@@ -53,16 +53,29 @@ li b{color:var(--ink);font-weight:700}
 footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;font-weight:300;font-size:11.5px;letter-spacing:2.4px;color:var(--foot-gold);margin-top:26px}
 .tgl{position:absolute;top:20px;left:20px;width:38px;height:30px;border-radius:999px;border:1px solid #FFFFFF33;background:#FFFFFF14;color:#FFB020;display:grid;place-items:center;padding:0;cursor:pointer;z-index:3}
 .tgl svg{width:15px;height:15px;display:block}
+/* merged app page: role blocks */
+.role{display:inline-flex;align-items:center;gap:6px;margin:0 0 9px;padding:5px 11px;border-radius:999px;background:var(--chip);border:1px solid var(--chip-bd);color:var(--chip-fg);font-size:11.5px;font-weight:800}
+.part{padding:22px 20px 0}
+.part+.part{margin-top:26px;padding-top:26px;border-top:1px solid var(--edge)}
+.part h2{font-size:17px;margin:0 0 8px}
+.part .shot{margin:16px 0 0}
+.part .cta{margin:18px 0 0}
+.part .meta{margin:10px 0 0}
+.btns{display:flex;gap:10px;margin:18px 0 0}
+.btns .cta,.btns .cta2{margin:0;flex:1 1 0;min-width:0;padding:15px 10px;font-size:14px}
+.btns .cta2{padding:13px 10px}
+.btns .cta svg,.btns .cta2 svg{width:15px;height:15px}
+
 /* interaction feedback */
 .back,.tgl,.cta,.cta2{-webkit-tap-highlight-color:transparent;transition:transform .16s ease-out,box-shadow .16s ease-out}
 /* CTA press: the button sinks in, no ring and no glow */
 .cta,.cta2{transition:transform .18s ease-out,box-shadow .18s ease-out,background-color .18s ease-out,color .18s ease-out}
-.cta:active,.cta.press{transform:translateY(2px);background:#EFB03C;
-  box-shadow:inset 0 3px 8px #0A2A6640,inset 0 -1px 0 #FFFFFF40,0 3px 10px #FFC24D26;
-  transition:transform .07s ease-out,box-shadow .07s ease-out,background-color .07s ease-out}
-.cta2:active,.cta2.press{transform:translateY(2px);background:#FFC24D26;
-  box-shadow:inset 0 3px 8px #0A2A6629;
-  transition:transform .07s ease-out,box-shadow .07s ease-out,background-color .07s ease-out}
+.cta:active,.cta.press{transform:translateY(3px);background:#E8A32B;
+  box-shadow:inset 0 4px 12px #0A2A6666,inset 0 -1px 0 #FFFFFF33,0 2px 6px #FFC24D1F;
+  transition:transform .06s ease-out,box-shadow .06s ease-out,background-color .06s ease-out}
+.cta2:active,.cta2.press{transform:translateY(3px);background:#FFC24D33;
+  box-shadow:inset 0 4px 12px #0A2A6640;
+  transition:transform .06s ease-out,box-shadow .06s ease-out,background-color .06s ease-out}
 @media (hover:hover){
  .back:hover{transform:translateY(-1px)}
  .cta:hover,.cta2:hover{transform:translateY(-1px);box-shadow:0 0 0 3px #FFC24D26,0 10px 24px #FFC02420}
@@ -150,6 +163,22 @@ function press(el){if(el.__p)return;el.__p=1;el.classList.add('press');var t=Dat
 function on(e){var el=e.target&&e.target.closest?e.target.closest('a,button,.card'):null;if(el)press(el);}
 document.addEventListener('pointerdown',on,{passive:true});
 if(!window.PointerEvent)document.addEventListener('touchstart',on,{passive:true});
+})();</script>
+<script>(function(){var DELAY=140;
+document.addEventListener('click',function(e){
+ var a=e.target&&e.target.closest?e.target.closest('.cta,.cta2'):null;
+ if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+ var href=a.getAttribute('href');if(!href||href.charAt(0)==='#')return;
+ e.preventDefault();
+ a.classList.add('press');
+ var dl=a.hasAttribute('download'),tb=a.getAttribute('target')==='_blank';
+ setTimeout(function(){
+  a.classList.remove('press');
+  if(dl){var t=document.createElement('a');t.href=href;t.download=a.getAttribute('download')||'';t.rel='noopener';document.body.appendChild(t);t.click();setTimeout(function(){t.remove();},0);}
+  else if(tb){var w=window.open(href,'_blank');if(w)w.opener=null;else window.location.href=href;}
+  else{window.location.href=href;}
+ },DELAY);
+},false);
 })();</script>
 </body>
 </html>
