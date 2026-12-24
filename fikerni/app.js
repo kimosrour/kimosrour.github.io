@@ -420,10 +420,10 @@ function renderCats(){
 function render(){
   var act=activeItems();
   var live=act.filter(function(r){ return r.on; });
-  var c=$('#count');
-  if(!act.length) c.textContent=T.nNone;
-  else if(live.length===1) c.textContent=T.nOne;
-  else c.textContent=T.nActive(live.length);
+  var c=$('#count'), cn=$('#countN');
+  var cLabel = !act.length ? T.nNone : (live.length===1 ? T.nOne : T.nActive(live.length));
+  if(cn) cn.textContent = live.length;
+  if(c) c.setAttribute('aria-label', cLabel);
   $('#lang').textContent = lang==='ar' ? 'EN' : 'ع';
   paintHeaderCounts();
   renderFilter();
