@@ -30,7 +30,7 @@ h1{font-family:Outfit,Cairo,sans-serif;font-weight:700;font-size:26px;margin:0;l
 .brand p{margin:2px 0 0;font-size:12.5px;color:#DCE8FF}
 .hd .count{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--chip-bd);color:var(--chip-fg);font-size:12px;font-weight:800}
 /* ===== list ===== */
-main{flex:1 1 auto;overflow-y:auto;padding:16px 16px 96px;-webkit-overflow-scrolling:touch}
+main{flex:1 1 auto;overflow-y:auto;padding:16px 16px 132px;-webkit-overflow-scrolling:touch}
 .day{display:flex;align-items:center;gap:8px;margin:14px 2px 8px;font-size:12px;font-weight:800;color:var(--muted)}
 .day:first-child{margin-top:2px}
 .day .ln{flex:1 1 auto;height:1px;background:var(--edge)}
@@ -167,6 +167,16 @@ textarea.fld{resize:none;min-height:64px;line-height:1.6}
 .cat-tag .ci{width:11px;height:11px;display:block}
 .dci{display:inline-flex;vertical-align:-2px;margin-inline-end:5px}
 .dci svg{width:14px;height:14px;display:block}
+/* ===== place reminders ===== */
+.warn{display:flex;align-items:center;gap:10px;background:#E0574F14;border:1px solid #E0574F55;border-radius:14px;padding:11px 13px;margin-top:10px;font-size:11.5px;font-weight:700;color:#C0392B}
+html[data-theme="dark"] .warn{color:#FF8A80;background:#E0574F1F}
+.warn[hidden]{display:none}
+.warn span{flex:1 1 auto;line-height:1.5}
+.warn button{flex:0 0 auto;border:none;background:#E0574F;color:#fff;font-family:inherit;font-size:11px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer}
+.pcoord{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--field-bd);border-radius:14px;padding:11px 13px;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.pcoord svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.rem .when.pin{background:var(--gold-soft);border-color:var(--chip-bd)}
+.rem .when.pin svg{width:16px;height:16px;stroke:var(--foot-gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ===== search ===== */
 .srow{flex:0 0 auto;display:flex;align-items:center;gap:8px;margin:10px 16px 0;background:var(--field);border:1px solid var(--field-bd);border-radius:14px;padding:0 12px}
 .srow[hidden]{display:none}
@@ -244,6 +254,33 @@ textarea.fld{resize:none;min-height:64px;line-height:1.6}
       <textarea class="fld" id="f-note" placeholder="تفاصيل زيادة، رقم، عنوان…" maxlength="200"></textarea>
     </div>
     <div class="grp">
+      <label class="lbl" data-i18n="lblKind">إمتى أفكرك؟</label>
+      <div class="chips" id="kindchips">
+        <button class="chip on" type="button" data-kind="time" data-i18n="kindTime">بالوقت</button>
+        <button class="chip" type="button" data-kind="place" data-i18n="kindPlace">بالمكان</button>
+      </div>
+    </div>
+    <div id="placeBox" hidden>
+      <div class="grp">
+        <label class="lbl" data-i18n="lblPlace">المكان</label>
+        <button class="save" id="pRec" type="button"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="pRec">سجّل المكان الحالي</span></button>
+        <div class="warn" id="pWarn" hidden>
+          <span id="pWarnT"></span>
+          <button id="pPermBtn" type="button" data-i18n="pPermBtn">فعّل الموقع</button>
+        </div>
+        <div id="pGot" hidden>
+          <div class="pcoord"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="pCoord">—</span></div>
+          <label class="lbl" style="margin-top:14px" for="pName" data-i18n="pName">اسم المكان</label>
+          <input class="fld" id="pName" maxlength="24" autocomplete="off" placeholder="البيت / الشغل / الجيم">
+          <div class="chips" id="pQuick" style="margin-top:8px"></div>
+          <label class="lbl" style="margin-top:14px" data-i18n="pRad">المسافة</label>
+          <div class="chips" id="pRad"></div>
+          <p class="hint" data-i18n="pPlaceHint">هيفكرك أول ما تدخل الدايرة دي — حتى لو التطبيق مقفول. مش بيتابع حركتك، بيقيس بس لما تقرب من المكان.</p>
+        </div>
+      </div>
+    </div>
+    <div id="timeBox">
+    <div class="grp">
       <label class="lbl" data-i18n="lblWhen">التاريخ والوقت</label>
       <div class="row2">
         <div class="pick"><input id="f-date" type="date"><span class="pv" id="v-date"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><b>—</b></span></div>
@@ -295,6 +332,7 @@ textarea.fld{resize:none;min-height:64px;line-height:1.6}
         <button class="chip" type="button" data-pre="1440" data-i18n="pre1440">يوم</button>
       </div>
       <p class="hint" data-i18n="preHint">ينبهك قبل الميعاد كمان — التذكير الأساسي بيفضل في معاده.</p>
+    </div>
     </div>
     <div class="grp">
       <label class="lbl" data-i18n="lblSnd">نغمة التنبيه</label>

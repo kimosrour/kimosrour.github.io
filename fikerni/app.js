@@ -29,6 +29,15 @@ var DICT = {
   lblCat:'التصنيف', kCat:'التصنيف', allCats:'الكل', noCat:'بدون تصنيف',
   themeAuto:'تلقائي — بيتبع الموبايل', themeLight:'فاتح', themeDark:'غامق',
   srchPh:'دور على تذكير…', srchNone:'مفيش نتايج للبحث ده',
+  lblKind:'إمتى أفكرك؟', kindTime:'بالوقت', kindPlace:'بالمكان',
+  lblPlace:'المكان', pRec:'سجّل المكان الحالي', pRecBusy:'بجيب الموقع…', pPermBtn:'فعّل الموقع',
+  pWarnNone:'صلاحية الموقع مقفولة — من غيرها مش هينفع أسجّل مكان.',
+  pWarnFg:'الموقع مسموح وانت جوه التطبيق بس. عشان يشتغل والتطبيق مقفول اختار «دايماً» من صلاحيات الموقع.',
+  pNeed:'سجّل المكان الأول', pName:'اسم المكان', pRad:'المسافة', placeDefault:'مكاني',
+  pPlaceHint:'هيفكرك أول ما تدخل الدايرة دي — حتى لو التطبيق مقفول. مش بيتابع حركتك، بيقيس بس لما تقرب من المكان.',
+  placeOnly:'تسجيل المكان بيشتغل من تطبيق الأندرويد',
+  pQuick1:'البيت', pQuick2:'الشغل', pQuick3:'الجيم',
+  byPlace:'بالمكان', kPlace:'المكان', kDist:'المسافة', meter:'م', qr:'دقايق',
   archTitle:'الأرشيف', archSub:'تذكيرات عدّت — تقدر ترجّعها', archEmpty:'مفيش حاجة في الأرشيف',
   trashTitle:'سلة الحذف', trashSub:'لسه ممكن ترجّعها', trashEmpty:'السلة فاضية',
   emptyTrash:'فضّي السلة', restore:'استرجاع', delForever:'مسح نهائي', delConfirm:'تمسحه خالص؟ مش هينفع ترجّعه.',
@@ -69,6 +78,15 @@ var DICT = {
   lblCat:'Category', kCat:'Category', allCats:'All', noCat:'No category',
   themeAuto:'Auto — follows the phone', themeLight:'Light', themeDark:'Dark',
   srchPh:'Search reminders…', srchNone:'Nothing matches that search',
+  lblKind:'When should I remind you?', kindTime:'By time', kindPlace:'By place',
+  lblPlace:'Place', pRec:'Save my current place', pRecBusy:'Getting your location…', pPermBtn:'Allow location',
+  pWarnNone:'Location is off — without it I cannot save a place.',
+  pWarnFg:'Location works only while the app is open. To get the nudge with the app closed, choose "Always" in location permissions.',
+  pNeed:'Save the place first', pName:'Place name', pRad:'Distance', placeDefault:'My place',
+  pPlaceHint:'It nudges you as soon as you step inside this circle — even with the app closed. It does not track you; it only measures when you come near.',
+  placeOnly:'Saving a place works in the Android app',
+  pQuick1:'Home', pQuick2:'Work', pQuick3:'Gym',
+  byPlace:'By place', kPlace:'Place', kDist:'Distance', meter:'m', qr:'min',
   archTitle:'Archive', archSub:'Past reminders — you can bring them back', archEmpty:'Nothing archived yet',
   trashTitle:'Trash', trashSub:'Still restorable', trashEmpty:'Trash is empty',
   emptyTrash:'Empty trash', restore:'Restore', delForever:'Delete for good', delConfirm:'Delete for good? This cannot be undone.',
@@ -246,6 +264,56 @@ function store(){
   if(window.Fikerni && window.Fikerni.store){ try{ window.Fikerni.store(raw); }catch(e){} }
 }
 
+/* ---------- place reminders ---------- */
+function isPlace(r){ return r && r.kind==='place'; }
+function placeLabel(r){ var p=r.place||{}; return p.name || T.placeDefault; }
+function radText(r){ return (r.rad||200)+' '+T.meter; }
+function currentKind(){ return kind; }
+function setKind(k){
+  kind = k==='place' ? 'place' : 'time';
+  $$('#kindchips .chip').forEach(function(c){ c.classList.toggle('on', c.dataset.kind===kind); });
+  var tb=$('#timeBox'), pb=$('#placeBox');
+  if(tb) tb.hidden = kind==='place';
+  if(pb) pb.hidden = kind!=='place';
+  if(kind==='place') checkLocPerm();
+}
+function checkLocPerm(){
+  var w=$('#pWarn'), t=$('#pWarnT');
+  if(!w) return;
+  var st='none';
+  try{ if(window.Fikerni && Fikerni.locStatus) st = String(Fikerni.locStatus()); else st='web'; }catch(e){ st='web'; }
+  if(st==='ok' || st==='web'){ w.hidden=true; return; }
+  w.hidden=false;
+  t.textContent = st==='fg' ? T.pWarnFg : T.pWarnNone;
+}
+function renderRadii(){
+  var box=$('#pRad'); if(!box) return;
+  box.innerHTML = PLACE_RADII.map(function(r){
+    return '<button class="chip'+(placeRad===r?' on':'')+'" type="button" data-rad="'+r+'">'+r+' '+T.meter+'</button>';
+  }).join('');
+}
+function renderQuick(){
+  var box=$('#pQuick'); if(!box) return;
+  box.innerHTML = [T.pQuick1,T.pQuick2,T.pQuick3].map(function(n){
+    return '<button class="chip" type="button" data-qname="'+n+'">'+n+'</button>';
+  }).join('');
+}
+function showPlaceGot(){
+  var g=$('#pGot'); if(g) g.hidden=false;
+  $('#pCoord').innerHTML = '<bdi dir="ltr">'+placeLat.toFixed(5)+', '+placeLng.toFixed(5)+'</bdi> · ±'+Math.round(placeAcc)+' '+T.meter;
+  renderRadii(); renderQuick();
+  if(!$('#pName').value) $('#pName').value = placeName || T.placeDefault;
+}
+window.fikerniPlace=function(lat,lng,acc){
+  placeLat=+lat; placeLng=+lng; placeAcc=+acc||0;
+  var b=$('#pRec'); if(b){ b.classList.remove('busy'); var sp=b.querySelector('span'); if(sp) sp.textContent=T.pRec; }
+  showPlaceGot();
+};
+window.fikerniPlaceError=function(msg){ 
+  var b=$('#pRec'); if(b){ var sp=b.querySelector('span'); if(sp) sp.textContent=T.pRec; }
+  toast(msg || T.pNeed);
+};
+
 /* ---------- days ---------- */
 var DAY_FULL={ ar:['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'],
                en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] };
@@ -373,8 +441,21 @@ function render(){
     pressDemo(box);
     return;
   }
-  var rows=shown.slice().sort(function(a,b){ return (nextAt(a)||a.at)-(nextAt(b)||b.at); });
+  var places=shown.filter(isPlace);
+  var rows=shown.filter(function(r){ return !isPlace(r); })
+    .sort(function(a,b){ return (nextAt(a)||a.at)-(nextAt(b)||b.at); });
   var html='', lastDay=null;
+  if(places.length){
+    html+='<div class="day"><span>'+T.byPlace+'</span><span class="ln"></span></div>';
+    places.forEach(function(r){
+      html+='<div class="rem'+(r.on?'':' off')+'" data-id="'+r.id+'"><span class="bar" style="background:'+catColor(r.cat)+'"></span>'
+        + '<div class="when pin"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>'
+        + '<div class="body"><span class="t">'+esc(r.title)+'</span>'
+        + (r.note?'<span class="n">'+esc(r.note)+'</span>':'')
+        + '<div class="tags"><span class="cat-tag" style="color:'+catColor(r.cat)+';border-color:'+catColor(r.cat)+'55;background:'+catColor(r.cat)+'1A">'+iconSvg(catOf(r.cat)?catOf(r.cat).ic:'star','ci')+esc(catName(catOf(r.cat)))+'</span><span class="tag2">'+esc(placeLabel(r))+' · '+radText(r)+'</span></div></div>'
+        + '<button class="sw'+(r.on?' on':'')+'" data-sw="'+r.id+'" type="button"></button></div>';
+    });
+  }
   rows.forEach(function(r){
     var at=nextAt(r)||r.at;
     var dk=startOfDay(at);
@@ -402,7 +483,8 @@ function simpleRow(r, kind){
   var at=nextAt(r);
   if(!at || at<0) at=r.at;
   var meta = fmtDay(at)+' · '+tSpan(at)+' · '+repText(r);
-  if(kind==='trash') meta = T.delOn+' '+fmtDay(r.del)+' · '+fmtDay(r.at);
+  if(isPlace(r)) meta = T.byPlace+' · '+placeLabel(r)+' · '+radText(r);
+  if(kind==='trash') meta = T.delOn+' '+fmtDay(r.del)+' · '+(isPlace(r)?placeLabel(r):fmtDay(r.at));
   var acts = kind==='trash'
     ? '<button type="button" data-act="restore" data-id="'+r.id+'">'+T.restore+'</button><button class="dng" type="button" data-act="purge" data-id="'+r.id+'">'+T.delForever+'</button>'
     : '<button type="button" data-act="unarch" data-id="'+r.id+'">'+T.restore+'</button><button class="dng" type="button" data-act="totrash" data-id="'+r.id+'">'+T.delShort+'</button>';
@@ -497,7 +579,7 @@ var editing=null;
 function openAdd(r){
   editing=r||null;
   $('#addTitle').textContent = r ? T.editTitle : T.newTitle;
-  $('#form').querySelector('.save span').textContent = r ? T.saveEdit : T.save;
+  $('#form').querySelector('button[type=submit] span').textContent = r ? T.saveEdit : T.save;
   $('#f-what').value = r ? r.title : '';
   $('#f-note').value = r ? (r.note||'') : '';
   var d = r ? new Date(r.at) : nextHour();
@@ -516,6 +598,17 @@ function openAdd(r){
   sndLabel = r && r.sndName ? r.sndName : '';
   vibVal = r ? (r.vib!==false) : true;
   setPre(preVal); setVib(vibVal); renderCats(); setSndLabel();
+  kind = (r && r.kind==='place') ? 'place' : 'time';
+  placeLat = (r && r.place) ? r.place.lat : null;
+  placeLng = (r && r.place) ? r.place.lng : null;
+  placeAcc = (r && r.place) ? (r.place.acc||0) : 0;
+  placeName = (r && r.place) ? (r.place.name||'') : '';
+  placeRad = (r && r.rad) ? r.rad : 200;
+  $('#pName').value = placeName;
+  $('#pGot').hidden = (placeLat===null || placeLat===undefined);
+  renderRadii(); renderQuick();
+  if(placeLat!==null && placeLat!==undefined) showPlaceGot();
+  setKind(kind);
   syncPick();
   show('add');
 }
@@ -573,9 +666,32 @@ function syncPick(){
 var viewing=null;
 var preVal=0, sndVal='', sndLabel='', vibVal=true, catVal='other', filterCat='all';
 var searchQ='', selDays=[];
+var kind='time', placeLat=null, placeLng=null, placeAcc=0, placeName='', placeRad=200;
+var PLACE_RADII=[100,200,500];
 function openDet(id){
   var r=items.filter(function(x){return x.id===id;})[0]; if(!r) return;
   viewing=r;
+  if(isPlace(r)){
+    $('#d-time').textContent=placeLabel(r);
+    $('#d-time').style.fontSize='26px';
+    $('#d-date').textContent=T.byPlace+' — '+radText(r);
+    $('#d-title').textContent=r.title;
+    $('#d-note').textContent=r.note||'';
+    $('#d-note').style.display=r.note?'':'none';
+    $('#d-rep').textContent=radText(r);
+    $('#d-rep').parentNode.querySelector('.k').textContent=T.kDist;
+    $('#d-next').parentNode.style.display='none';
+    var pc=catOf(r.cat);
+    $('#d-cat').innerHTML='<span class="dci" style="color:'+catColor(r.cat)+'">'+iconSvg(pc?pc.ic:'star')+'</span>'+esc(catName(pc));
+    $('#kv-pre').style.display='none';
+    $('#d-snd').textContent=r.sndName||T.sndDefault;
+    $('#d-sw').classList.toggle('on', !!r.on);
+    show('det');
+    return;
+  }
+  $('#d-time').style.fontSize='';
+  $('#d-next').parentNode.style.display='';
+  $('#d-rep').parentNode.querySelector('.k').textContent=T.kRepeat;
   var at=nextAt(r)||r.at;
   $('#d-time').innerHTML=tSpan(at);
   $('#d-date').textContent=fmtDay(at)+' — '+fmtShort(at);
@@ -617,6 +733,25 @@ $('#lang').addEventListener('click', function(){
   applyLang();
 });
 $('#fab').addEventListener('click', function(){ openAdd(null); });
+$('#kindchips').addEventListener('click', function(e){
+  var b=e.target.closest('[data-kind]'); if(b) setKind(b.dataset.kind);
+});
+$('#pRec').addEventListener('click', function(){
+  if(window.Fikerni && Fikerni.pickPlace){
+    var sp=this.querySelector('span'); if(sp) sp.textContent=T.pRecBusy;
+    try{ Fikerni.pickPlace(); }catch(e){ }
+  } else { toast(T.placeOnly); }
+});
+$('#pPermBtn').addEventListener('click', function(){
+  if(window.Fikerni && Fikerni.askLocation){ try{ Fikerni.askLocation(); }catch(e){} }
+});
+$('#pRad').addEventListener('click', function(e){
+  var b=e.target.closest('[data-rad]'); if(b){ placeRad=+b.dataset.rad; renderRadii(); }
+});
+$('#pQuick').addEventListener('click', function(e){
+  var b=e.target.closest('[data-qname]'); if(b){ placeName=b.dataset.qname; $('#pName').value=placeName; }
+});
+$('#pName').addEventListener('input', function(){ placeName=this.value; });
 $('#srch').addEventListener('click', function(){
   var row=$('#srow'), open=row.hidden;
   row.hidden=!open;
@@ -746,13 +881,26 @@ $('#form').addEventListener('submit', function(e){
   e.preventDefault();
   var title=$('#f-what').value.trim();
   if(!title){ toast(T.errTitle); $('#f-what').focus(); return; }
+  if(kind==='place'){
+    if(placeLat===null || placeLat===undefined){ toast(T.pNeed); return; }
+    var nm=($('#pName').value||'').trim() || T.placeDefault;
+    var prec={ id: editing?editing.id:('r'+Date.now()), kind:'place', title:title, note:$('#f-note').value.trim(),
+      at:0, rep:'once', every:1, unit:'day', days:[], end:null,
+      place:{lat:placeLat,lng:placeLng,acc:placeAcc,name:nm}, rad:placeRad,
+      on: editing?!!editing.on:true, del: editing?(editing.del||0):0, arch: editing?(editing.arch||0):0,
+      cat:catVal, pre:0, snd:sndVal, sndName:sndLabel, vib:vibVal };
+    if(editing){ items=items.map(function(x){ return x.id===prec.id?prec:x; }); }
+    else items.push(prec);
+    store(); render(); show('list'); toast(T.saved);
+    return;
+  }
   var dv=$('#f-date').value, tv=$('#f-time').value;
   if(!dv||!tv){ toast(T.errDate); return; }
   var at=new Date(dv+'T'+tv).getTime();
   var rep=currentRep();
   if(rep==='weekdays' && !selDays.length){ toast(T.daysNeed); return; }
   var endVal=$('#c-end').value ? new Date($('#c-end').value+'T23:59:59').getTime() : null;
-  var rec={ id: editing?editing.id:('r'+Date.now()), title:title, note:$('#f-note').value.trim(),
+  var rec={ id: editing?editing.id:('r'+Date.now()), kind:'time', title:title, note:$('#f-note').value.trim(),
     at:at, rep:rep, every:Math.max(1,parseInt($('#c-num').value||'1',10)), unit:$('#c-unit').value,
     end: rep==='custom'?endVal:null, days: rep==='weekdays'?selDays.slice().sort():[],
     on: editing?!!editing.on:true, del: editing?(editing.del||0):0, arch: editing?(editing.arch||0):0,
@@ -842,6 +990,9 @@ if(shot==='trash') openTrash();
 if(shot==='arch') openArch();
 if(shot==='backup') openBackup();
 if(shot==='days'){ openAdd(null); setRep('weekdays'); selDays=[6,2]; renderDays(); }
+if(shot==='place'){ openAdd(null); setKind('place'); $('#f-what').value='أروح الجيم'; placeLat=30.04442; placeLng=31.23571; placeAcc=12; placeName='الجيم'; placeRad=200; $('#pName').value='الجيم'; showPlaceGot(); }
+if(Q.get('perm')){ var w=$('#pWarn'); if(w){ w.hidden=false; $('#pWarnT').textContent = Q.get('perm')==='fg' ? T.pWarnFg : T.pWarnNone; } }
+if(shot==='placedet'){ items=items.concat([{id:'pp1',kind:'place',title:'أروح الجيم',note:'التمرين الساعة 7',at:0,rep:'once',every:1,unit:'day',days:[],end:null,place:{lat:30.04442,lng:31.23571,acc:12,name:'الجيم'},rad:200,on:true,del:0,arch:0,cat:'health',pre:0,snd:'',sndName:'',vib:true}]); store(); render(); if(Q.get('list')==='1'){ show('list'); render(); } else { openDet('pp1'); } }
 
 /* native can ask the page to re-render after a config change */
 window.fikerniRefresh=function(){ items=load(); render(); };
