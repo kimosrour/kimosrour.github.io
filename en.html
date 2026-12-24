@@ -86,7 +86,10 @@ h1{font-family:Outfit,Cairo,system-ui,sans-serif;font-weight:700;font-size:27px;
 .lang{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--tgl-bd);background:var(--tgl-bg);color:var(--tgl-fg);font-family:"Space Grotesk",Cairo,sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.6px;text-decoration:none;-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 #FFFFFF3D}
 .hits{display:block;margin-top:7px;font-family:Cairo,system-ui,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:0;color:var(--foot-gold);opacity:.85}
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:24px 20px 12px}
-h2{font-size:15.5px;margin:0;color:var(--h2)}
+h2{font-size:15.5px;margin:0;color:var(--h2);display:inline-flex;align-items:center;gap:7px}
+.h2i{display:inline-flex;align-items:center;color:#D98C0A}
+.h2i svg{width:17px;height:17px;display:block}
+html[data-theme="dark"] .h2i{color:#FFC24D}
 .count{font-size:11.5px;color:var(--count);font-weight:600}
 .grid{display:grid;gap:12px;padding:0 14px}
 .card{position:relative;text-decoration:none;color:inherit;background:var(--glass);border-radius:22px;padding:13px;display:flex;gap:12px;align-items:center;box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi);border:1px solid var(--glass-bd);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
@@ -96,9 +99,11 @@ h2{font-size:15.5px;margin:0;color:var(--h2)}
 .t{flex:1 1 auto;min-width:0}
 .name{font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:6px;color:var(--name)}
 .desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
-.open{background:var(--open-bg);color:var(--open-fg);font-weight:800;font-size:12.5px;padding:9px 15px;border-radius:12px;text-decoration:none;flex:0 0 auto;box-shadow:var(--open-sh)}
+.open{background:var(--open-bg);color:var(--open-fg);font-weight:800;font-size:12.5px;padding:9px 15px;border-radius:12px;text-decoration:none;flex:0 0 auto;box-shadow:var(--open-sh);cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),filter .22s ease-out,box-shadow .3s ease-out}
 .soon{border:1.5px dashed var(--soon-bd);background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
 .soon .open{background:var(--soon-open-bg);color:var(--soon-open-fg);box-shadow:none}
+a.card .open:active,a.card .open.press{transform:scale(.93);filter:brightness(1.18) saturate(1.08);box-shadow:0 0 0 5px #FFC24D66,0 8px 20px #FFC02459;transition:transform .07s ease-out,filter .07s ease-out,box-shadow .07s ease-out}
+.card:has(.open:active),.card:has(.open.press){transform:none;box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi)}
 .soon .desc{color:var(--soon-desc)}
 .tag{font-size:10px;font-weight:800;background:var(--tag-bg);color:var(--tag-fg);border-radius:999px;padding:2px 8px}
 .grid.cw{margin-top:16px}
@@ -121,6 +126,8 @@ h2{font-size:15.5px;margin:0;color:var(--h2)}
  .tgl:hover,.shr:hover,.lang:hover,.chip:hover,.card:hover,.fb:hover{transform:none}
  .tgl:active,.shr:active,.lang:active,.chip:active,.card:active,.fb:active,
  .tgl.press,.shr.press,.lang.press,.chip.press,.card.press,.fb.press{transform:none;box-shadow:0 0 0 5px #FFC24D66}
+ a.card .open{transition:box-shadow .2s ease}
+ a.card .open:active,a.card .open.press{transform:none;filter:brightness(1.1);box-shadow:0 0 0 5px #FFC24D66}
 }
 
 footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;font-weight:300;font-size:11.5px;letter-spacing:2.4px;color:var(--foot-gold);margin-top:24px;line-height:1.8}
@@ -154,7 +161,7 @@ h2,.count,.name,.desc,.vn{font-family:Outfit,Cairo,sans-serif}
   </header>
 
   <div class="sec">
-    <h2>My apps</h2>
+    <h2><span>My apps</span><span class="h2i"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="3.2" y="3.2" width="7.7" height="7.7" rx="2.3"/><rect x="13.1" y="3.2" width="7.7" height="7.7" rx="2.3"/><rect x="3.2" y="13.1" width="7.7" height="7.7" rx="2.3"/><rect x="13.1" y="13.1" width="7.7" height="7.7" rx="2.3"/></svg></span></h2>
     <span class="count">5 apps + more coming</span>
   </div>
 
@@ -279,7 +286,7 @@ function press(el){if(el.__p)return;el.__p=1;el.classList.add('press');var t=Dat
   setTimeout(function(){el.classList.remove('press');},w);
   el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.removeEventListener('pointerleave',up);}
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',up);}
-function on(e){var el=e.target&&e.target.closest?e.target.closest('a,button,.card'):null;if(el)press(el);}
+function on(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest('.open');if(b){press(b);return;}var el=t.closest('a,button,.card');if(el)press(el);}
 document.addEventListener('pointerdown',on,{passive:true});
 if(!window.PointerEvent)document.addEventListener('touchstart',on,{passive:true});
 })();</script>
