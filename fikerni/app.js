@@ -43,6 +43,7 @@ var DICT = {
   emptyTrash:'فضّي السلة', restore:'استرجاع', delForever:'مسح نهائي', delConfirm:'تمسحه خالص؟ مش هينفع ترجّعه.',
   restored:'رجع تاني', trashed:'راح السلة', delSure:'متأكد؟', delShort:'حذف', archive:'أرشفة', archDo:'حطها في الأرشيف',
   linksArch:'الأرشيف', linksTrash:'السلة', linksBackup:'نسخة احتياطية',
+  xQ:'انت عايز تقفل البرنامج', xYes:'آه', xNo:'لأ',
   backupTitle:'نسخة احتياطية', backupSub:'صدّر أو استورد تذكيراتك',
   exp:'صدّر نسخة', imp:'استورد نسخة',
   expHint:'هيتحفظ ملف JSON فيه كل التذكيرات والتصنيفات — تقدر تحفظه في موبايلك أو تبعته لنفسك.',
@@ -92,6 +93,7 @@ var DICT = {
   emptyTrash:'Empty trash', restore:'Restore', delForever:'Delete for good', delConfirm:'Delete for good? This cannot be undone.',
   restored:'Restored', trashed:'Moved to trash', delSure:'Sure?', delShort:'Delete', archive:'Archive', archDo:'Move to archive',
   linksArch:'Archive', linksTrash:'Trash', linksBackup:'Backup',
+  xQ:'Do you want to close the app?', xYes:'Yes', xNo:'No',
   backupTitle:'Backup', backupSub:'Export or import your reminders',
   exp:'Export a copy', imp:'Import a copy',
   expHint:'Saves a JSON file with every reminder and category — keep it on your phone or send it to yourself.',
@@ -992,11 +994,24 @@ if(shot==='backup') openBackup();
 if(shot==='days'){ openAdd(null); setRep('weekdays'); selDays=[6,2]; renderDays(); }
 if(shot==='place'){ openAdd(null); setKind('place'); $('#f-what').value='أروح الجيم'; placeLat=30.04442; placeLng=31.23571; placeAcc=12; placeName='الجيم'; placeRad=200; $('#pName').value='الجيم'; showPlaceGot(); }
 if(Q.get('perm')){ var w=$('#pWarn'); if(w){ w.hidden=false; $('#pWarnT').textContent = Q.get('perm')==='fg' ? T.pWarnFg : T.pWarnNone; } }
+if(shot==='exit'){ setTimeout(function(){ showExit(); },60); }
 if(shot==='placedet'){ items=items.concat([{id:'pp1',kind:'place',title:'أروح الجيم',note:'التمرين الساعة 7',at:0,rep:'once',every:1,unit:'day',days:[],end:null,place:{lat:30.04442,lng:31.23571,acc:12,name:'الجيم'},rad:200,on:true,del:0,arch:0,cat:'health',pre:0,snd:'',sndName:'',vib:true}]); store(); render(); if(Q.get('list')==='1'){ show('list'); render(); } else { openDet('pp1'); } }
 
 /* native can ask the page to re-render after a config change */
 window.fikerniRefresh=function(){ items=load(); render(); };
 window.fikerniSetDark=function(){ if(themeMode==='auto') paintTheme(); };
 window.fikerniGoList=function(){ show('list'); render(); };
+
+/* ---------- exit confirm (main screen only) ---------- */
+var xdOpen=false;
+function showExit(){ var d=$('#xd'); if(!d) return; d.classList.add('show'); xdOpen=true; }
+function hideExit(){ var d=$('#xd'); if(!d) return; d.classList.remove('show'); xdOpen=false; }
+window.fikerniAskExit=function(){ if(xdOpen){ hideExit(); return; } showExit(); };
+$('#xNo').addEventListener('click', hideExit);
+$('#xd').addEventListener('click', function(e){ if(e.target===$('#xd')) hideExit(); });
+$('#xYes').addEventListener('click', function(){
+  if(window.Fikerni && Fikerni.exitApp){ try{ Fikerni.exitApp(); return; }catch(e){} }
+  hideExit();
+});
 window.fikerniOpen=function(id){ openDet(id); };
 })();

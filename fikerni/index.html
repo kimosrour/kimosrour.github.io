@@ -152,6 +152,17 @@ textarea.fld{resize:none;min-height:64px;line-height:1.6}
 .sheetbtns button{flex:1;border-radius:14px;padding:13px;font-size:13.5px;font-weight:800;cursor:pointer;border:none}
 .sheetbtns .gh{background:var(--field);color:var(--ink);border:1px solid var(--field-bd)}
 .sheetbtns .go{background:var(--gold);color:var(--gold-ink)}
+/* ===== exit confirm dialog ===== */
+.xd{position:fixed;inset:0;background:#0A2A6673;display:none;align-items:center;justify-content:center;z-index:60;padding:24px}
+.xd.show{display:flex}
+.xcard{width:100%;max-width:290px;background:var(--card);border-radius:22px;padding:22px 18px 18px;box-shadow:0 26px 64px #00000077,0 2px 8px #00000033;text-align:center;border:1px solid var(--field-bd)}
+.xq{margin:0 0 16px;font-size:14px;font-weight:800;color:var(--ink);line-height:1.7}
+.emo{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji','EmojiOne Color','Android Emoji',sans-serif;font-weight:400;font-style:normal}
+.xbtns{display:flex;gap:12px}
+.xbtns button{flex:1;min-height:48px;border-radius:14px;padding:0 12px;font-size:15px;font-weight:800;cursor:pointer;border:none;font-family:inherit;color:#FFFFFF;letter-spacing:.2px}
+.xyes{background:#158049}
+.xno{background:#CE352C}
+.xbtns button:active{transform:translateY(1px)}
 .icgrid{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px;max-height:142px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px}
 .icb{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--field-bd);background:var(--field);display:grid;place-items:center;cursor:pointer;padding:0}
 .icb svg{width:19px;height:19px;fill:none;stroke:var(--muted);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -459,6 +470,16 @@ html[data-theme="dark"] .warn{color:#FF8A80;background:#E0574F1F}
 
 
 <!-- ================= IMPORT ================= -->
+<div class="xd" id="xd">
+  <div class="xcard">
+    <p class="xq" id="xq"><span data-i18n="xQ">انت عايز تقفل البرنامج</span> <span class="emo">🤔</span></p>
+    <div class="xbtns">
+      <button class="xyes" id="xYes" type="button" data-i18n="xYes">آه</button>
+      <button class="xno" id="xNo" type="button" data-i18n="xNo">لأ</button>
+    </div>
+  </div>
+</div>
+
 <div class="sheet" id="impsheet">
   <div class="sheetbox">
     <h3 data-i18n="impTitle">استيراد نسخة</h3>
