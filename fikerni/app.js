@@ -564,6 +564,8 @@ function applyImport(mode){
 
 /* designer footer */
 function footHtml(){
+  /* the designer block belongs to the Android app only */
+  if(!(window.Fikerni && window.Fikerni.load)) return '';
   return '<div class="appfoot"><span class="fl">'+T.footLbl+'</span>'
     + '<a class="fba" href="https://www.facebook.com/KimoSrOurr" target="_blank" rel="noopener noreferrer">'
     + '<b>Kimo SrOur</b>'
