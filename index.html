@@ -142,6 +142,8 @@ footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;
 .sup svg{width:14px;height:14px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sup:active{transform:scale(.94)}
 html[data-theme="dark"] .sup{background:linear-gradient(180deg,#FFD066,#FFB020);color:#0A2A66;border-color:#FFFFFF3D}
+/* no text selection inside cards (stops long-press highlight on mobile); page text outside cards stays selectable */
+.card,.fb{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
