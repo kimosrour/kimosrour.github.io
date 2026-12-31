@@ -85,6 +85,8 @@
     .hero{padding:40px 0 20px}
   }
   @media (max-width:560px){ .grid{grid-template-columns:1fr} h1{font-size:26px} }
+/* no text selection inside cards (stops long-press highlight on mobile); page text outside cards stays selectable */
+.card,.contact{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
