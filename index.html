@@ -106,7 +106,8 @@ html[data-theme="dark"] .h2i{color:#FFC24D}
 .soon{border:1.5px dashed var(--soon-bd);background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
 .soon .open{background:var(--soon-open-bg);color:var(--soon-open-fg);box-shadow:none}
 .ic.grey svg{color:var(--tag-fg)}
-.soon .open.gold{background:var(--open-bg);color:var(--open-fg);box-shadow:var(--open-sh);cursor:default;pointer-events:none}
+.soon .open.red{background:#DC2626;color:#FFFFFF;box-shadow:0 4px 10px #DC262640;cursor:default;pointer-events:none}
+html[data-theme="dark"] .soon .open.red{background:#EF4444;color:#FFFFFF;box-shadow:0 4px 12px #EF444440}
 a.card .open:active,a.card .open.press{transform:scale(.93);filter:brightness(1.18) saturate(1.08);box-shadow:0 0 0 5px #FFC24D66,0 8px 20px #FFC02459;transition:transform .07s ease-out,filter .07s ease-out,box-shadow .07s ease-out}
 .card:has(.open:active),.card:has(.open.press){transform:none;box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi)}
 .soon .desc{color:var(--soon-desc)}
@@ -214,7 +215,7 @@ footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;
       <div class="t">
         <div class="name">تطبيق جديد <span class="tag">قريبًا</span></div>
       </div>
-      <span class="open gold">قريبًا</span>
+      <span class="open red">قريبًا</span>
     </div>
   </div>
 
@@ -247,7 +248,7 @@ footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;
       <div class="t">
         <div class="name">برنامج جديد <span class="tag">قريبًا</span></div>
       </div>
-      <span class="open gold">قريبًا</span>
+      <span class="open red">قريبًا</span>
     </div>
   </div>
 
