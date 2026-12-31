@@ -90,6 +90,8 @@
   .ph{border:2px dashed #c9d6e6;border-radius:18px;padding:46px 24px;text-align:center;color:#64748b;background:#fff;font-size:14.5px;line-height:1.9}
   .ph b{display:block;color:#0f172a;font-size:15.5px;margin-bottom:4px}
   .dua{text-align:center;color:#0f766e;font-weight:700;font-size:15px;margin:34px 0 0}
+/* no text selection inside cards (stops long-press highlight on mobile); page text outside cards stays selectable */
+.card,.contact{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
