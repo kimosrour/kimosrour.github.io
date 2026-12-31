@@ -79,6 +79,8 @@ html[data-theme="dark"] .cta2:active,html[data-theme="dark"] .cta2.press{backgro
 .shots2 .shot{margin:0;border-radius:16px}
 .cap{margin:20px 20px 9px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
 .cap b{color:var(--foot-gold);font-weight:700}
+/* no text selection inside cards (stops long-press highlight on mobile); page text outside cards stays selectable */
+.app,li{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 <script>(function(){
  var K='kimo-theme';
