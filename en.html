@@ -138,6 +138,10 @@ a.card .open:active,a.card .open.press{transform:scale(.93);filter:brightness(1.
 }
 
 footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;font-weight:300;font-size:11.5px;letter-spacing:2.4px;color:var(--foot-gold);margin-top:24px;line-height:1.8}
+.sup{position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 13px;border-radius:999px;border:1px solid #FFFFFF59;background:linear-gradient(180deg,#FFC24D,#FFA713);color:#0A2A66;font-family:Cairo,system-ui,sans-serif;font-weight:800;font-size:11.5px;line-height:1;text-decoration:none;cursor:pointer;z-index:4;box-shadow:0 4px 12px #FFB0204D,inset 0 1px 0 #FFFFFF66;-webkit-tap-highlight-color:transparent;transition:transform .16s ease-out,box-shadow .16s ease-out}
+.sup svg{width:14px;height:14px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sup:active{transform:scale(.94)}
+html[data-theme="dark"] .sup{background:linear-gradient(180deg,#FFD066,#FFB020);color:#0A2A66;border-color:#FFFFFF3D}
 </style>
 <style>
 body{font-family:Outfit,Cairo,system-ui,sans-serif}
@@ -156,6 +160,7 @@ h2,.count,.name,.desc,.vn{font-family:Outfit,Cairo,sans-serif}
     <div class="veil"></div>
     <div class="row">
       <button class="tgl" id="tgl" type="button"></button>
+      <a class="sup" id="sup" aria-label="Support me" href="https://ipn.eg/S/kamalsrourr/instapay/5wutBf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-7.2-9.4A3.95 3.95 0 0 1 12 8.4a3.95 3.95 0 0 1 7.2 2.7c0 5-7.2 9.4-7.2 9.4z"/></svg><span>Support me</span></a>
     <button class="shr" id="shr" type="button" aria-label="Share this site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg><span>Share</span></button>
       <a class="lang" href="./" hreflang="ar" aria-label="النسخة العربية">عربي</a>
     </div>
