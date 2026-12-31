@@ -82,8 +82,8 @@ exit /b 0
 
 :bad
 echo.
-echo   This attempt did not work.
-del /f /q "%EXE%" 2>nul
+echo   This attempt did not work, starting the download over.
+del /f /q "%EXE%" "%P1%" "%P2%" "%P3%" 2>nul
 goto again
 
 :giveup
