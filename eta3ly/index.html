@@ -69,9 +69,14 @@
 
   /* contact */
   .contact{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;align-items:center;gap:18px;justify-content:center;flex-wrap:wrap;text-align:center}
-  .fb{width:40px;height:40px;border-radius:50%;background:#1877F2;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif}
-  .contact .who{font-weight:700;font-size:17px}
-  .contact .lbl{font-size:14px;color:var(--muted)}
+  a.contact{text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+  a.contact:hover{border-color:#1877F2;box-shadow:0 6px 18px rgba(24,119,242,.14)}
+  a.contact:hover .who{text-decoration:underline}
+  .fb{width:44px;height:44px;border-radius:50%;background:#1877F2;display:grid;place-items:center;flex:0 0 auto}
+  .fb svg{width:26px;height:26px;fill:#fff;display:block}
+  .contact .cwrap{display:flex;flex-direction:column;gap:2px}
+  .contact .who{display:block;font-weight:700;font-size:17px}
+  .contact .lbl{display:block;font-size:14px;color:var(--muted)}
 
   footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 40px;text-align:center;color:var(--muted);font-size:14px}
   @media (max-width:860px){
@@ -156,13 +161,13 @@
     </section>
 
     <section>
-      <div class="contact">
-        <div class="fb">f‏</div>
-        <div>
-          <div class="lbl">للتواصل مع مصمم التطبيق</div>
-          <div class="who">Kimo SrOur</div>
-        </div>
-      </div>
+      <a class="contact" href="https://facebook.com/KimoSrOurr" target="_blank" rel="noopener noreferrer" aria-label="Kimo SrOur على فيسبوك">
+        <span class="cwrap">
+          <span class="lbl">للتواصل مع مصمم التطبيق</span>
+          <span class="who">Kimo SrOur</span>
+        </span>
+        <span class="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg></span>
+      </a>
     </section>
   </div>
 </main>
