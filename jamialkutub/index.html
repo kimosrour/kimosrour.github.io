@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جامع الكُتب — مكتبتك كلها على الكمبيوتر</title>
+<meta name="description" content="جامع الكُتب: برنامج ويندوز لمكتبة كتبك — يقرأ مجلداتك ويرتبها بأسمائها، وتقرأ وتبحث جوه أي كتاب، مع تظليل وفهرس وقراءة صوتية.">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<style>
+  @font-face{font-family:Cairo;src:url("../Cairo.ttf") format("truetype");font-weight:200 1000;font-display:swap}
+  :root{
+    --teal:#0f766e; --teal-dark:#0b5d57; --teal-soft:#e6f4f1;
+    --ink:#0f172a; --muted:#5b6b7c; --line:#e2e8f0;
+    --bg:#f7f9fb; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Cairo,"Segoe UI","Tahoma","Noto Sans Arabic",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+
+  /* nav */
+  .nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .nav .wrap{display:flex;align-items:center;gap:12px;height:64px}
+  .nav img{width:34px;height:34px;border-radius:8px}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.2px}
+  .ver{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .nav .spacer{flex:1}
+  .nav a.dl{font-size:14px;font-weight:600;color:#fff;background:var(--teal);padding:8px 16px;border-radius:10px}
+
+  /* hero */
+  .hero{padding:64px 0 40px;text-align:center}
+  .hero .appicon{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 40px rgba(15,118,110,.22),0 2px 6px rgba(15,23,42,.12)}
+  h1{font-size:40px;line-height:1.35;margin:26px 0 14px;font-weight:800;letter-spacing:-.3px}
+  .lead{font-size:18px;color:var(--muted);max-width:720px;margin:0 auto 30px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;padding:14px 30px;border-radius:14px;transition:.15s}
+  .btn.primary{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(15,118,110,.28)}
+  .btn.primary:hover{background:var(--teal-dark)}
+  .btn.ghost{background:#fff;color:var(--teal);border:1.5px solid #cfe3df}
+  .btn.ghost:hover{border-color:var(--teal);background:var(--teal-soft)}
+  .meta{font-size:14px;color:var(--muted);margin:18px 0 0}
+
+  /* sections */
+  section{padding:34px 0}
+  h2{font-size:26px;margin:0 0 6px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 26px;font-size:16px}
+
+  /* screenshots */
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(15,23,42,.07);margin-bottom:26px}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .cap{padding:14px 20px;font-size:15px;color:var(--muted);border-top:1px solid var(--line)}
+  .shot .cap b{color:var(--ink);font-weight:700}
+  .shot.narrow{max-width:620px;margin-left:auto;margin-right:auto}
+  .shot.narrow img{background:#eef2f6}
+
+  /* features */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px}
+  .card .ic{width:38px;height:38px;border-radius:11px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .card .ic svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .card h3{margin:0 0 6px;font-size:16px;font-weight:700}
+  .card p{margin:0;font-size:14.5px;color:var(--muted)}
+
+  /* contact */
+  .contact{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;align-items:center;gap:18px;justify-content:center;flex-wrap:wrap;text-align:center}
+  a.contact{text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+  a.contact:hover{border-color:#1877F2;box-shadow:0 6px 18px rgba(24,119,242,.14)}
+  a.contact:hover .who{text-decoration:underline}
+  .fb{width:44px;height:44px;border-radius:50%;background:#1877F2;display:grid;place-items:center;flex:0 0 auto}
+  .fb svg{width:26px;height:26px;fill:#fff;display:block}
+  .contact .cwrap{display:flex;flex-direction:column;gap:2px}
+  .contact .who{display:block;font-weight:700;font-size:17px}
+  .contact .lbl{display:block;font-size:14px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr 1fr}
+    h1{font-size:30px}
+    .hero{padding:40px 0 20px}
+  }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} h1{font-size:26px} }
+
+  .shotimg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 34px rgba(15,23,42,.12);background:#fff}
+  .ph{border:2px dashed #c9d6e6;border-radius:18px;padding:46px 24px;text-align:center;color:#64748b;background:#fff;font-size:14.5px;line-height:1.9}
+  .ph b{display:block;color:#0f172a;font-size:15.5px;margin-bottom:4px}
+  .dua{text-align:center;color:#0f766e;font-weight:700;font-size:15px;margin:34px 0 0}
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="wrap">
+    <img src="img/icon.png" alt="">
+    <span class="brand">جامع الكُتب</span>
+    <span class="ver">الإصدار 1.4.12‏</span>
+    <span class="spacer"></span>
+    <a class="dl" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.4.12/JamiAlKutub-Setup-1.4.12.exe" download>تحميل</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <img class="appicon" src="img/icon.png" alt="أيقونة برنامج جامع الكُتب">
+      <h1>مكتبتك كلها… في برنامج واحد</h1>
+      <p class="lead">
+        جامع الكُتب بيقرأ مجلدات كتبك ويرتّبها بأسمائها لوحده، وتقرأ وتبحث جوه أي كتاب في ثانية —
+        بحث بيتجاهل التشكيل، وتظليل ملوّن، وفهرس تلقائي، وقراءة صوتية.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.4.12/JamiAlKutub-Setup-1.4.12.exe" download>تحميل البرنامج</a>
+      </div>
+      <p class="meta">ويندوز 10‏ و 11‏ · 64-bit‏ · حوالي 115‏ ميجا · نسخة الـ Setup‏ بتثبّت البرنامج وتعمل أيقونة على سطح المكتب</p>
+    </section>
+
+    <section>
+      <h2>شكل البرنامج</h2>
+      <p class="sub">مكتبتك في نص الشاشة، والكتاب بيتفتح جنبها.</p>
+
+      <div class="shot">
+        <img class="shotimg" src="img/library.png" alt="شاشة مكتبة جامع الكُتب — الكتب بأسمائها والمفضلة وآخر ما أضفت" loading="lazy">
+        <div class="cap"><b>المكتبة:</b> كل كتبك بأسمائها، والمفضلة وآخر اللي أضفت، وآخر صفحة وقفت عندها.</div>
+      </div>
+
+      <div class="shot">
+        <img class="shotimg" src="img/reader.png" alt="كتاب مفتوح في جامع الكُتب مع نتائج البحث جوه الكتاب" loading="lazy">
+        <div class="cap"><b>جوه الكتاب:</b> بحث فوري ونتايج مظللة، تكبير الصفحة، وإظهار التشكيل أو إخفاؤه.</div>
+      </div>
+
+      <div class="shot">
+        <img class="shotimg" src="img/dark.png" alt="نفس شاشة القراءة والبحث في الوضع الليلي" loading="lazy">
+        <div class="cap"><b>الوضع الليلي:</b> نفس الشاشة بالليل، والبرنامج بيتبع إعدادات ويندوز.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>بيعمل إيه</h2>
+      <p class="sub">من غير ما تضيف كتاب واحد بإيدك.</p>
+      <div class="grid">
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h7"/></svg></div><h3>مكتبتك بأسمائها</h3><p>تشاور على مجلد كتبك، والبرنامج يقرأ العناوين والكتّاب من الملفات ويرتّبها لوحده.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div><h3>بحث في كل حاجة</h3><p>بحث في المكتبة كلها أو جوه كتاب واحد، فوري، وبيتجاهل التشكيل عشان تلاقي مهما كتبت.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19l7-7 3 3 6-6"/><path d="M4 5v14h16"/></svg></div><h3>تظليل وعلامات</h3><p>علّم على اللي يهمك بتظليل ملوّن، وحط علامات وارجع لها في أي وقت.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>فهرس تلقائي</h3><p>البرنامج بيعمل فهرس للكتاب لوحده، وتنقّل منه على أي باب في ثانية.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg></div><h3>قراءة صوتية</h3><p>يقرا لك الصفحة بصوت، وفيه بحث بالصوت بدل ما تكتب.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M7 3v6h8V3M7 21v-6h10v6"/></svg></div><h3>تصدير الملاحظات</h3><p>صدّر ملاحظاتك Word أو PDF، واحفظ أي صفحة صورة، وخُد نسخة احتياطية من مكتبتك.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="contact">
+        <span class="cwrap">
+          <span class="lbl">للتواصل مع مصمم البرنامج</span>
+          <span class="who">Kimo SrOur</span>
+        </span>
+        <span class="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg></span>
+      </div>
+      <p class="dua">تم تطوير هذا البرنامج لوجه الله تعالى، نسألكم الدعاء.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  جامع الكُتب 1.4.12‏ · برنامج ويندوز · تصميم Kimo SrOur
+</footer>
+
+</body>
+</html>
