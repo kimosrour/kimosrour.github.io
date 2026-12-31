@@ -75,6 +75,9 @@ h1{font-family:Outfit,Cairo,system-ui,sans-serif;font-weight:700;font-size:27px;
 .sub{font-size:13.5px;color:var(--sub);line-height:1.75;margin:0 auto 0 0;position:relative;z-index:1;max-width:100%;text-align:left;text-shadow:0 1px 10px #00000059}
 .ayah{font-family:Verse,Cairo,serif;font-size:16.5px;line-height:2.05;text-align:center;color:#F2D69B;margin:7px 0 0;position:relative;z-index:1;text-shadow:0 1px 12px #00000066;unicode-bidi:isolate}
 .chips{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap;position:relative;z-index:1}
+.chips{padding-bottom:38px}
+.chip{white-space:nowrap}
+.chip .win{width:18px;height:18px;display:block;flex:0 0 auto}
 .chip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;background:#FFC24D1F;border:1px solid #FFC24D80;color:#FFC24D;padding:5px 12px;border-radius:999px;line-height:1.5;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);box-shadow:0 0 14px #FFC24D33,inset 0 1px 0 #FFFFFF2E}
 .chip .bot{width:18px;height:18px;display:block;flex:0 0 auto}
 .tgl{position:relative;width:40px;height:32px;border-radius:999px;border:1px solid var(--tgl-bd);background:var(--tgl-bg);color:var(--tgl-fg);display:grid;place-items:center;padding:0;cursor:pointer;z-index:4;-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 #FFFFFF3D}
@@ -132,6 +135,7 @@ a.card .open:active,a.card .open.press{transform:scale(.93);filter:brightness(1.
 
 .cw .fb{flex-direction:row-reverse}
 footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;font-weight:300;font-size:11.5px;letter-spacing:2.4px;color:var(--foot-gold);margin-top:24px;line-height:1.8}
+.card .dl{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--open-bg);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -149,6 +153,7 @@ footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;
     <p class="ayah" dir="rtl">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</p>
     <div class="chips">
       <span class="chip"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="#3DDC84"><g stroke="#3DDC84" stroke-width="1.1" stroke-linecap="round"><path d="M8.7 4.7 7.4 2.4"/><path d="M15.3 4.7 16.6 2.4"/></g><path fill-rule="evenodd" d="M12 4.3a5.95 5.95 0 0 1 5.95 5.95v.25H6.05v-.25A5.95 5.95 0 0 1 12 4.3Zm-2.15 3.1a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9Zm4.3 0a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9Z"/><rect x="6.5" y="11.15" width="11" height="7.6" rx="1.15"/><rect x="4.15" y="11.45" width="1.7" height="5.6" rx=".85"/><rect x="18.15" y="11.45" width="1.7" height="5.6" rx=".85"/><rect x="8.25" y="19.25" width="2.1" height="2.6" rx="1.05"/><rect x="13.65" y="19.25" width="2.1" height="2.6" rx="1.05"/></g></svg>تطبيقات أندرويد</span>
+      <span class="chip"><svg class="win" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#00A4EF" d="M3 5.6 10.4 4.6v7.1H3zM11.6 4.4 21 3v8.7h-9.4zM3 12.9h7.4v7L3 18.9zM11.6 12.9H21V21l-9.4-1.3z"/></svg>برامج ويندوز</span>
     </div>
   </header>
 
@@ -210,6 +215,23 @@ footer{text-align:center;font-family:"Space Grotesk",Cairo,system-ui,sans-serif;
         <div class="desc">مكان التطبيق الجاي — بيتحط هنا بنفس الشكل.</div>
       </div>
       <span class="open">قريبًا</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><span>برامج ويندوز</span><span class="h2i"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.4 4.6v7.1H3zM11.6 4.4 21 3v8.7h-9.4zM3 12.9h7.4v7L3 18.9zM11.6 12.9H21V21l-9.4-1.3z"/></svg></span></h2>
+    <span class="count">برنامج واحد + الجاي</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <img class="appic" src="eta3ly/img/icon.png" alt="اطبعلي" width="52" height="52">
+      <div class="t">
+        <div class="name">اطبعلي <span class="tag" style="background:var(--icg-bg);color:var(--icg-fg)">ويندوز</span></div>
+        <div class="desc">تطبع صورك وملفات PDF والورد والنصوص، أو تحوّلها لـ PDF و Word و JPG و PNG — برنامج للكمبيوتر.</div>
+        <a class="dl" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.0.0/Etape3ly-Setup-1.0.0.exe">تحميل مباشر — 40.4 ميجا</a>
+      </div>
+      <a class="open" href="eta3ly/">التفاصيل</a>
     </div>
   </div>
 
