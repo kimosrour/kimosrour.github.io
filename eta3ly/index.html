@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطبعلي — اطبع صورك وملفاتك أو حوّلها</title>
+<meta name="description" content="اطبعلي: برنامج ويندوز لإضافة الصور وملفات PDF والورد والنصوص، وطباعتها أو تحويلها لـ PDF و Word و JPG و PNG.">
+<link rel="icon" href="img/app.ico">
+<style>
+  :root{
+    --teal:#0f766e; --teal-dark:#0b5d57; --teal-soft:#e6f4f1;
+    --ink:#0f172a; --muted:#5b6b7c; --line:#e2e8f0;
+    --bg:#f7f9fb; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Tahoma","Noto Sans Arabic","Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+
+  /* nav */
+  .nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .nav .wrap{display:flex;align-items:center;gap:12px;height:64px}
+  .nav img{width:34px;height:34px;border-radius:8px}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.2px}
+  .ver{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .nav .spacer{flex:1}
+  .nav a.dl{font-size:14px;font-weight:600;color:#fff;background:var(--teal);padding:8px 16px;border-radius:10px}
+
+  /* hero */
+  .hero{padding:64px 0 40px;text-align:center}
+  .hero .appicon{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 40px rgba(15,118,110,.22),0 2px 6px rgba(15,23,42,.12)}
+  h1{font-size:40px;line-height:1.35;margin:26px 0 14px;font-weight:800;letter-spacing:-.3px}
+  .lead{font-size:18px;color:var(--muted);max-width:720px;margin:0 auto 30px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;padding:14px 30px;border-radius:14px;transition:.15s}
+  .btn.primary{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(15,118,110,.28)}
+  .btn.primary:hover{background:var(--teal-dark)}
+  .btn.ghost{background:#fff;color:var(--teal);border:1.5px solid #cfe3df}
+  .btn.ghost:hover{border-color:var(--teal);background:var(--teal-soft)}
+  .meta{font-size:14px;color:var(--muted);margin:18px 0 0}
+
+  /* sections */
+  section{padding:34px 0}
+  h2{font-size:26px;margin:0 0 6px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 26px;font-size:16px}
+
+  /* screenshots */
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(15,23,42,.07);margin-bottom:26px}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .cap{padding:14px 20px;font-size:15px;color:var(--muted);border-top:1px solid var(--line)}
+  .shot .cap b{color:var(--ink);font-weight:700}
+  .shot.narrow{max-width:620px;margin-left:auto;margin-right:auto}
+  .shot.narrow img{background:#eef2f6}
+
+  /* features */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px}
+  .card .ic{width:38px;height:38px;border-radius:11px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .card .ic svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .card h3{margin:0 0 6px;font-size:16px;font-weight:700}
+  .card p{margin:0;font-size:14.5px;color:var(--muted)}
+
+  /* contact */
+  .contact{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;align-items:center;gap:18px;justify-content:center;flex-wrap:wrap;text-align:center}
+  .fb{width:40px;height:40px;border-radius:50%;background:#1877F2;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif}
+  .contact .who{font-weight:700;font-size:17px}
+  .contact .lbl{font-size:14px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr 1fr}
+    h1{font-size:30px}
+    .hero{padding:40px 0 20px}
+  }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} h1{font-size:26px} }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="wrap">
+    <img src="img/icon.png" alt="">
+    <span class="brand">اطبعلي</span>
+    <span class="ver">الإصدار 1.0.0‏</span>
+    <span class="spacer"></span>
+    <a class="dl" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.0.0/Etape3ly-Setup-1.0.0.exe" download>تحميل</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <img class="appicon" src="img/icon.png" alt="أيقونة برنامج اطبعلي">
+      <h1>صورك وملفاتك… اطبعها أو حوّلها في دقيقة</h1>
+      <p class="lead">
+        برنامج ويندوز بيجمع الصور وملفات PDF‏ والورد والنصوص في مكان واحد: ترتّبهم، تظبط مقاس الورق والهوامش والعلامة المائية،
+        وتطبع على أي طابعة عندك — أو تحوّلهم PDF‏ و Word‏ و JPG‏ و PNG.‏
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.0.0/Etape3ly-Setup-1.0.0.exe" download>تحميل البرنامج</a>
+      </div>
+      <p class="meta">ويندوز 10‏ و 11‏ · 64-bit‏ · حوالي 42‏ ميجا · نسخة الـ Setup‏ بتثبّت البرنامج وتعمل أيقونة على سطح المكتب</p>
+    </section>
+
+    <section>
+      <h2>شكل البرنامج</h2>
+      <p class="sub">شاشة واحدة فيها كل حاجة: الصور على اليمين، والإعدادات على الشمال.</p>
+
+      <div class="shot">
+        <img src="img/app-light.jpg" alt="الشاشة الرئيسية لبرنامج اطبعلي">
+        <div class="cap"><b>الشاشة الرئيسية:</b> أضف صور أو فولدر كامل بالسحب، رتّبهم، دوّر، وكبّر أو صغّر كل صورة لوحدها.</div>
+      </div>
+
+      <div class="shot">
+        <img src="img/dialog.jpg" alt="نافذة إعدادات الطباعة">
+        <div class="cap"><b>قبل الطباعة:</b> مقاس الورق، طولي أو عرضي، هامش أبيض وإطار، أرقام صفحات، علامة مائية، وجهين، وعدد نسخ.</div>
+      </div>
+
+      <div class="shot narrow">
+        <img src="img/watermark.jpg" alt="صفحة مطبوعة بعلامة مائية عربية">
+        <div class="cap"><b>علامة مائية عربي أو إنجليزي</b> بتطلع مرسومة صح بحروفها المتصلة، مع رقم الصفحة تحت.</div>
+      </div>
+
+      <div class="shot">
+        <img src="img/app-dark.jpg" alt="وضع ليلي">
+        <div class="cap"><b>وضع ليلي ونهاري</b> بيتبع ويندوز لوحده، وفيه زرار تبديل في أي وقت.</div>
+      </div>
+
+      <div class="shot">
+        <img src="img/convert.jpg" alt="رسالة بعد التحويل">
+        <div class="cap"><b>بعد الطباعة أو التحويل:</b> زرار «افتح المجلد» يوديك على الملفات على طول.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>بيعمل إيه</h2>
+      <p class="sub">كل حاجة من غير برامج تانية.</p>
+      <div class="grid">
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg></div><h3>صور وفولدرات</h3><p>jpg‏ و png‏ و bmp‏ و gif‏ و tif‏ و webp‏، أو فولدر كامل بسحب واحد.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div><h3>PDF‏ و Word‏ و TXT‏</h3><p>افتح ملف PDF‏ وشوف صفحاته، أو ملف Word‏ ونص، واطبعهم كصفحات.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v5h-5"/></svg></div><h3>ترتيب وتدوير</h3><p>رتّب الصور بالسحب، دوّر، وكبّر أو صغّر كل صورة جوه الصفحة.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="7" rx="2"/><rect x="6" y="16" width="12" height="5" rx="1"/></svg></div><h3>أي طابعة</h3><p>كابل أو واي فاي أو شبكة — قائمة الطابعات بتيجي من ويندوز نفسه.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2"/><circle cx="10" cy="16" r="2"/></svg></div><h3>ظبط الصفحة</h3><p>A4‏ أو A5‏ أو Letter‏، طولي أو عرضي، صورة أو ٢ أو ٤ في الصفحة، هامش وإطار.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 6-10 6-10z"/></svg></div><h3>علامة مائية وأرقام صفحات</h3><p>علامة مائية عربي أو إنجليزي، وأرقام صفحات، ووجه واحد أو وجهين وعدد نسخ.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div><h3>تحويل</h3><p>PDF‏ و Word‏ و JPG‏ و PNG‏، ملف واحد لكل صيغة أو ملف لكل صورة.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3v14a1 1 0 0 0 1 1h14"/><path d="M3 6h14a1 1 0 0 1 1 1v14"/></svg></div><h3>ضغط وقص</h3><p>ضغط الصور، وقص الحواف البيضاء لصور المسح الضوئي.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M7 3v6h8V3M7 21v-6h10v6"/></svg></div><h3>حفظ المشروع</h3><p>احفظ الشغل وارجع له بعدين بنفس الترتيب والإعدادات.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="contact">
+        <div class="fb">f‏</div>
+        <div>
+          <div class="lbl">للتواصل مع مصمم التطبيق</div>
+          <div class="who">Kimo SrOur</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  اطبعلي 1.0‏ · برنامج ويندوز · تصميم Kimo SrOur
+</footer>
+
+</body>
+</html>
