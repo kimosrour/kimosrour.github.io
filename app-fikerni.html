@@ -91,6 +91,8 @@ html[data-theme="dark"] .cta2:active,html[data-theme="dark"] .cta2.press{backgro
 .btns .cta,.btns .cta2{margin:0;flex:1 1 0;min-width:0;padding:15px 10px;font-size:14px}
 .btns .cta2{padding:13px 10px}
 .btns .cta svg,.btns .cta2 svg{width:15px;height:15px}
+/* no text selection inside cards (stops long-press highlight on mobile); page text outside cards stays selectable */
+.app,li{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 <script>(function(){
  var K='kimo-theme';
