@@ -1,5 +1,5 @@
 {
-  "version": "1.4.15",
-  "url": "https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.4.15/JamiAlKutub-Setup-1.4.15.exe",
-  "notes": "القراءة الصوتية بقت بنطق سليم، وشريط تحكم في الصوت (إيقاف/متابعة، سرعة القراءة، مستوى الصوت)، ونسخ النص العربي بقى سليم، والتظليل بقى متصل على السطر، والتكبير بدرجات، وإصلاح الصفحة في الوضع الليلي"
+ "version": "1.4.17",
+ "url": "https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.4.17/JamiAlKutub-Setup-1.4.17.exe",
+ "notes": "إصلاح تحويل الكتب الممسوحة: سبب الفشل الحقيقي بيظهر ويتسجل، والبحث عن بيانات اللغة بقى أشمل، والكتب اللي فشلت بتتحول تلقائيًا عند فتح البرنامج"
 }
