@@ -44,6 +44,11 @@
   .btn.ghost{background:#fff;color:var(--teal);border:1.5px solid #cfe3df}
   .btn.ghost:hover{border-color:var(--teal);background:var(--teal-soft)}
   .meta{font-size:14px;color:var(--muted);margin:18px 0 0}
+  .changelog{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+  .changelog ul{margin:0;padding-inline-start:20px}
+  .changelog li{font-size:15px;line-height:1.9;color:var(--ink);margin-bottom:9px}
+  .changelog li:last-child{margin-bottom:0}
+  .changelog b{font-weight:800}
   .slowdl{font-size:13.5px;color:var(--muted);margin:12px 0 0}
   .slowdl a{color:var(--teal);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 
@@ -101,9 +106,9 @@
   <div class="wrap">
     <img src="img/icon.png" alt="">
     <span class="brand">جامع الكُتب</span>
-    <span class="ver">الإصدار 1.4.15‏</span>
+    <span class="ver">الإصدار 1.4.17‏</span>
     <span class="spacer"></span>
-    <a class="dl" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.4.15/JamiAlKutub-Setup-1.4.15.exe" download>تحميل</a>
+    <a class="dl" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.4.17/JamiAlKutub-Setup-1.4.17.exe" download>تحميل</a>
   </div>
 </div>
 
@@ -117,9 +122,9 @@
         بحث بيتجاهل التشكيل، وتظليل ملوّن، وفهرس تلقائي، وقراءة صوتية.
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.4.15/JamiAlKutub-Setup-1.4.15.exe" download>تحميل البرنامج</a>
+        <a class="btn primary" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.4.17/JamiAlKutub-Setup-1.4.17.exe" download>تحميل البرنامج</a>
       </div>
-      <p class="meta">ويندوز 10‏ و 11‏ · 64-bit‏ · حوالي 122‏ ميجا · نسخة الـ Setup‏ بتثبّت البرنامج وتعمل أيقونة على سطح المكتب</p>
+      <p class="meta">ويندوز 10‏ و 11‏ · 64-bit‏ · حوالي 126‏ ميجا · نسخة الـ Setup‏ بتثبّت البرنامج وتعمل أيقونة على سطح المكتب</p>
       <p class="slowdl">التحميل بيقطع؟ <a href="download.cmd">نزّل من هنا</a></p>
     </section>
 
@@ -157,6 +162,19 @@
     </section>
 
     <section>
+      <h2>الجديد في 1.4.17</h2>
+      <p class="sub">إصلاح تحويل الكتب الممسوحة إلى نص (OCR).</p>
+      <div class="changelog">
+        <ul>
+          <li><b>سبب الفشل بقى بيبان:</b> أي خطأ من محرك القراءة كان بيظهر «فشل» و«0 كلمة» بلا سبب — دلوقتي الخطأ الحقيقي بيتعرض على الكتاب ويتسجل في <span dir="ltr">error.log</span>.</li>
+          <li><b>البحث عن بيانات اللغة بقى أشمل:</b> جنب المحرك نفسه، وجنب البرنامج، وفي مجلد <span dir="ltr">OCR</span>، وفي <span dir="ltr">TESSDATA_PREFIX</span>، وفي مجلدات التثبيت المعتادة.</li>
+          <li><b>فحص سريع للمحرك قبل بدء التحويل:</b> لو المحرك مش شغال، سببه بيظهر فورًا بدل ما يضيّع وقت على كل الكتب.</li>
+          <li><b>الكتب اللي فشل تحويلها بتتعالج تلقائيًا</b> عند فتح البرنامج، من غير استيراد من جديد ومن غير ما تدوس أي زر.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
       <a class="contact" href="https://facebook.com/KimoSrOurr" target="_blank" rel="noopener noreferrer" aria-label="Kimo SrOur على فيسبوك">
         <span class="cwrap">
           <span class="lbl">للتواصل مع مصمم البرنامج</span>
@@ -170,7 +188,7 @@
 </main>
 
 <footer>
-  جامع الكُتب 1.4.15‏ · برنامج ويندوز · تصميم Kimo SrOur
+  جامع الكُتب 1.4.17‏ · برنامج ويندوز · تصميم Kimo SrOur
 </footer>
 
 </body>
