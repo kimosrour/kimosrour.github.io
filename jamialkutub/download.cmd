@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableDelayedExpansion
-title Jami Al-Kutub 1.5.0 - download
+title Jami Al-Kutub 1.5.1 - download
 color 07
 
 set "DL=%USERPROFILE%\Downloads"
@@ -12,19 +12,19 @@ if errorlevel 1 (
   exit /b 1
 )
 
-set "BASE=https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.5.0"
-set "P1=JamiAlKutub-1.5.0.part1"
-set "P2=JamiAlKutub-1.5.0.part2"
-set "P3=JamiAlKutub-1.5.0.part3"
-set "S1=24394233"
-set "S2=24394233"
-set "S3=24394233"
-set "EXE=JamiAlKutub-Setup-1.5.0.exe"
-set "ESIZE=73182699"
-set "EHASH=2eacc912779f5fe9a1d3a8715fa3b994242d0d5abbf974710fb6d928e4aa999f"
+set "BASE=https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.5.1"
+set "P1=JamiAlKutub-1.5.1.part1"
+set "P2=JamiAlKutub-1.5.1.part2"
+set "P3=JamiAlKutub-1.5.1.part3"
+set "S1=24558921"
+set "S2=24558921"
+set "S3=24558920"
+set "EXE=JamiAlKutub-Setup-1.5.1.exe"
+set "ESIZE=73676762"
+set "EHASH=5faed76aececadbb81b02aaa1ab24a48d9deef48420a2273c1a729d2dd47158d"
 
 echo.
-echo   Jami Al-Kutub 1.5.0
+echo   Jami Al-Kutub 1.5.1
 echo   Downloading in 3 parts. If the connection drops, it resumes.
 echo.
 
