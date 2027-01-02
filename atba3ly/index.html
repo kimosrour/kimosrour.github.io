@@ -87,6 +87,11 @@
   @media (max-width:560px){ .grid{grid-template-columns:1fr} h1{font-size:26px} }
 /* no text selection inside cards (stops long-press highlight on mobile); page text outside cards stays selectable */
 .card,.contact{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .changelog{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+  .changelog ul{margin:0;padding-inline-start:20px}
+  .changelog li{font-size:15px;line-height:1.9;color:var(--ink);margin-bottom:9px}
+  .changelog li:last-child{margin-bottom:0}
+  .changelog b{font-weight:800}
 </style>
 </head>
 <body>
@@ -95,9 +100,9 @@
   <div class="wrap">
     <img src="img/icon.png" alt="">
     <span class="brand">اطبعلي</span>
-    <span class="ver">الإصدار 1.0.5‏</span>
+    <span class="ver">الإصدار 1.0.6‏</span>
     <span class="spacer"></span>
-    <a class="dl" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.0.5/Atba3ly-Setup-1.0.5.exe" download>تحميل</a>
+    <a class="dl" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.0.6/Atba3ly-Setup-1.0.6.exe" download>تحميل</a>
   </div>
 </div>
 
@@ -111,7 +116,7 @@
         وتطبع على أي طابعة عندك — أو تحوّلهم PDF‏ و Word‏ و JPG‏ و PNG.‏
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.0.5/Atba3ly-Setup-1.0.5.exe" download>تحميل البرنامج</a>
+        <a class="btn primary" href="https://github.com/kimosrour/kimosrour.github.io/releases/download/v1.0.6/Atba3ly-Setup-1.0.6.exe" download>تحميل البرنامج</a>
       </div>
       <p class="meta">ويندوز 10‏ و 11‏ · 64-bit‏ · حوالي 42‏ ميجا · نسخة الـ Setup‏ بتثبّت البرنامج وتعمل أيقونة على سطح المكتب</p>
     </section>
@@ -163,6 +168,21 @@
     </section>
 
     <section>
+      <h2>الجديد في 1.0.6</h2>
+      <p class="sub">تصليحات في تنسيق النصوص العربية، ودعم صيغ ملفات زيادة.</p>
+      <div class="changelog">
+        <ul>
+          <li><b>الأرقام جوه السطور العربية:</b> بقت تطلع بترتيبها الصح بدل ما تتعكس.</li>
+          <li><b>النقطة في آخر الجملة:</b> بتتحط في مكانها الصح في السطر العربي والإنجليزي المخلوط.</li>
+          <li><b>الأقواس في السطر المختلط:</b> بتتظبط وبتقفل في مكانها.</li>
+          <li><b>صيغ ملفات جديدة:</b> دعم <span dir="ltr">.odt</span> و <span dir="ltr">.docm</span> و <span dir="ltr">.dotx</span>.</li>
+          <li><b>رسائل أوضح:</b> رسالة عربي واضحة لملف <span dir="ltr">.doc</span> القديم، وللملف التالف أو المحمي بكلمة سر.</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section>
       <a class="contact" href="https://facebook.com/KimoSrOurr" target="_blank" rel="noopener noreferrer" aria-label="Kimo SrOur على فيسبوك">
         <span class="cwrap">
           <span class="lbl">للتواصل مع مصمم البرنامج</span>
@@ -175,7 +195,7 @@
 </main>
 
 <footer>
-  اطبعلي 1.0.5‏ · برنامج ويندوز · تصميم Kimo SrOur
+  اطبعلي 1.0.6‏ · برنامج ويندوز · تصميم Kimo SrOur
 </footer>
 
 </body>
